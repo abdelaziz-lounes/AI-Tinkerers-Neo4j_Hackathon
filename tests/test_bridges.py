@@ -23,6 +23,7 @@ def test_bridges():
     pairs = {(x["chain"][0]["id"], x["chain"][-1]["id"]) for x in bridges}
     assert ("W1", "W3") in pairs and ("W1", "W4") in pairs, pairs
     assert not any(x["chain"][-1]["id"] in ("W1", "W2") for x in bridges)
+    g.close()
     print("OK", len(bridges), "ponts")
 
 

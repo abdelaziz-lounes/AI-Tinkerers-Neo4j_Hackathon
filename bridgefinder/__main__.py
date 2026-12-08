@@ -20,6 +20,7 @@ def main():
         print(f"  {label}: {g.run(f'MATCH (n:{k}) RETURN count(n) AS n')[0]['n']}")
     bridges = find_bridges(g, resolve_titles=openalex.fetch_titles)
     print(f"\n{len(bridges)} pont(s) trouvé(s)\n")
+    g.close()
     for b in bridges:
         print(("OK " if b["verified"] else "?? "), f"{b['hops']} sauts :", describe(b), "\n")
 

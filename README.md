@@ -474,8 +474,10 @@ pip install -r requirements.txt
 python tests/test_bridges.py                                   # test sans réseau (données fictives)
 python -m bridgefinder "data center waste heat recovery" "district heating networks"
 ```
+**Interface Streamlit** : `streamlit run app.py` (l'exemple data center ↔ réseaux de chaleur est présélectionné ; chaque pont est affiché en chemin dessiné avec liens vers les articles).
+
 Les réponses OpenAlex sont mises en cache dans `data/cache/` (démo rejouable hors ligne).
 
 **Ce que ça fait** : récupère des articles pour deux domaines A et B, les charge dans un graphe Relate (`Work`, `Author`, `Institution`, `Topic`, relations `AUTHORED`, `AFFILIATED_WITH`, `CITES`, `HAS_TOPIC`), puis cherche en Cypher (`shortestPath`) des **liens indirects** (référence partagée, co-auteur, institution commune) entre un article de A et un article de B qui ne se citent pas directement. Un contrôle à règles marque chaque pont « vérifié » si tous les maillons sont des entités nommées du graphe.
 
-**Limites connues** : A et B proches donnent des ponts via quelques articles-hubs (une limite de 2 ponts par hub est appliquée) ; la synthèse en langage naturel (LLM) et l'interface Streamlit ne sont pas encore faites ; pas de recherche vectorielle.
+**Limites connues** : A et B proches donnent des ponts via quelques articles-hubs (une limite de 2 ponts par hub est appliquée) ; la synthèse en langage naturel (LLM) et l'enchaînement d'agents LangGraph ne sont pas encore faits ; pas de recherche vectorielle.
