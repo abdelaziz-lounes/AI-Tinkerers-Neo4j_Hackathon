@@ -1,83 +1,105 @@
-# AI-Tinkerers-Neo4j_Hackathon
+# BridgeFinder
 
-Project: AgoraGraph — Multi-Agent Observatory of Controversies & Influence Networks
-Team: GenIA (Anass, Abdelaziz Lounes, Lorenzo Gismondi)
-Event: AI Tinkerers × Neo4j — Context, Connected (Paris)
-Tech Stack: Neo4j (AuraDB / Relate), Python, LangChain / LangGraph, LLM (OpenAI / Anthropic / Mistral), Streamlit
-1. Vision & Problem Statement
-The Limitation of Standard RAG Systems
-Current AI assistants built on vector search (standard RAG) split documents into isolated chunks. When dealing with complex topics (economics, regulation, public policy, scientific controversies), they struggle to:
-Connect scattered facts across multiple distinct sources (multi-hop reasoning).
-Detect conflicts of interest (e.g., an expert quoted in one article is funded by an organization mentioned in another report).
-Map oppositions and consensus across different actors.
-Our Solution
-AgoraGraph is a multi-agent AI system powered by Neo4j that ingests heterogeneous document corpora (news articles, economic reports, official statements), automatically extracts entities and semantic relationships into a knowledge graph, and deploys investigative agents capable of auditing chains of influence, biases, and contradictions.
-2. Neo4j Graph Architecture (MVP Schema)
-To ensure fast delivery within a 4-hour sprint, the data model is intentionally streamlined around 4 node labels and 5 relationship types:
-Nodes (Labels)
-Actor: Public figure, researcher, policymaker (name, role)
-Organization: Company, institution, think tank, media outlet (name, sector, type)
-Claim: Core thesis, argument, or stance (statement, topic, sentiment)
-Source: Origin document (title, url, date, reliability_type)
-Relationships
-(:Actor)-[:AFFILIATED_WITH]->(:Organization)
-(:Organization)-[:FUNDS]->(:Organization)
-(:Actor)-[:SUPPORTS]->(:Claim)
-(:Claim)-[:CONTRADICTS]->(:Claim)
-(:Claim)-[:EXTRACTED_FROM]->(:Source)
-3. Core Features (MVP)
-F1. Ingestion & Structured Extraction Pipeline (Text-to-Graph)
-Smart chunking of source documents.
-LLM with Structured Outputs (Pydantic) to extract entities and relationships matching the graph schema.
-Deduplication and idempotent insertion (MERGE) into Neo4j.
-F2. Multi-Hop Investigative Agent (GraphRAG Agent)
-Intent Translation: The agent analyzes the user's question and generates targeted Cypher queries (or invokes custom graph traversal tools).
-Hidden Path Discovery: Searches indirect links up to 3–4 hops (e.g., Actor -> Claim -> Contradicts -> Claim <- Supports <- Actor -> Funds -> Organization).
-Grounded Synthesis: Generates a nuanced answer systematically citing graph paths and original source documents.
-F3. Controversy Audit & RAG vs. GraphRAG Comparison
-"Point of View Clash" Mode: Displays arguments for and against a thesis alongside the network of actors backing each side.
-"Graph Proof" Mode: Side-by-side display of the agent's textual response and the underlying Cypher paths / subgraphs used as evidence.
-4. Technical Architecture & Data Flow
-[Text Corpus (News, Reports)]
-               │
-               ▼
-   [Extractor Agent (Python + LLM)]   ──► JSON Extraction (Entities + Relations)
-               │
-               ▼
-       [Neo4j AuraDB Database]        ◄── Graph Storage + Vector Index
-               │
-               ▼
-  [Investigator Agent (LangChain)]    ──► Multi-Hop Traversal + Reasoning
-               │
-               ▼
-     [Streamlit Demo Interface]       ──► Grounded Answer + Path Visualization
-5. Execution Plan (4-Hour Build Sprint)
-Phase 1: Scoping & Setup (2:00 PM – 2:30 PM)
-All: Choose the corpus topic (e.g., AI Regulation in Europe or Energy Transition) and lock the Neo4j schema.
-Anass: Spin up the Neo4j AuraDB Free instance and configure environment variables (NEO4J_URI, OPENAI_API_KEY).
-Lorenzo: Collect 15 to 20 rich text excerpts featuring actors, funding links, and opposing viewpoints.
-Abdelaziz: Initialize the Git repository and Python environment (neo4j, langchain, streamlit, pydantic).
-Phase 2: Parallel Development (2:30 PM – 4:30 PM)
-Anass (Backend & Graph):
-Build the LLM-to-Cypher (MERGE) ingestion pipeline.
-Load Lorenzo's curated corpus and visually inspect the graph in Neo4j Browser.
-Write Cypher traversal queries (conflict-of-interest and contradiction detection).
-Abdelaziz (Agents & UI):
-Implement the querying agent (GraphCypherQAChain or custom Cypher-tool agent).
-Build the Streamlit UI (query input, answer panel, extracted Neo4j paths panel).
-Lorenzo (Domain, Testing & Storytelling):
-Validate the semantic accuracy of extracted relationships in the graph.
-Design 3 demo scenarios (complex multi-hop questions where a standard chatbot fails).
-Draft the 3-minute pitch narrative.
-Phase 3: Integration & Polish (4:30 PM – 5:30 PM)
-Connect the Streamlit interface to the populated Neo4j instance.
-Run end-to-end tests on the 3 demo scenarios.
-Record a short backup video / screenshots to safeguard the live jury demo.
-Phase 4: Pitch Prep & Submission (5:30 PM – 8:30 PM)
-Rehearse the pitch (3 min max: Problem -> Standard RAG Limit -> Live Neo4j Demo -> Impact).
-Submit the project on the AI Tinkerers portal before 8:30 PM.
-6. Demo Script (3-Minute Pitch)
-The Hook (30s — Lorenzo): Show how a complex question on a current controversy yields a generic, surface-level answer on a standard LLM.
-The Graph Shift (45s — Anass): Switch to Neo4j Browser to show how raw documents were transformed into a connected network of actors, claims, and funding links.
-The Live Demo (1m15 — Abdelaziz): Ask the complex question in the AgoraGraph UI. Watch the agent traverse 3 hops across the graph to uncover a hidden influence link or contradiction, backed by verifiable graph paths.
-Conclusion & Impact (30s): Highlight immediate real-world applications in strategic intelligence, investigative journalism, and compliance auditing.
+**Discover the connections others miss.**
+
+BridgeFinder is a graph-powered, multi-agent research assistant that discovers meaningful connections across scientific fields and turns them into evidence-backed insights.
+
+## How it works
+
+1. A user submits a complex research question.
+2. **LangGraph** coordinates the research workflow and specialized agents.
+3. The research agent retrieves relevant scholarly records from **OpenAlex**.
+4. BridgeFinder extracts publications, authors, institutions, topics, and citation links, then stores them in **Neo4j**.
+5. **Hybrid GraphRAG** combines semantic/vector retrieval with Cypher graph traversal to find indirect connections.
+6. A critic/evidence step checks that proposed connections are supported by retrieved sources.
+7. The system returns explainable findings, graph paths, and source references.
+
+## Data sources
+
+| Source | Role in BridgeFinder | MVP status |
+|---|---|---|
+| [OpenAlex](https://openalex.org/) · [API documentation](https://docs.openalex.org/) | Primary source for open scholarly metadata: works, abstracts where available, authors, institutions, topics, and citation relationships. | **Primary** |
+| [Wikidata](https://www.wikidata.org/) · [SPARQL query service](https://query.wikidata.org/) | Optional enrichment for entities and links between research topics and real-world concepts. | Later / optional |
+| [Crossref](https://www.crossref.org/) · [REST API](https://api.crossref.org/) | Optional DOI and publication-metadata enrichment or validation. | Later / optional |
+
+The MVP should start with OpenAlex to keep ingestion focused and reproducible. External records should retain their source identifiers and URLs so that every insight can be traced back to its evidence. Availability of abstracts and other fields varies by record.
+
+## Knowledge graph
+
+The graph connects research outputs to the people, organizations, and concepts behind them. The initial schema is intentionally small and can be extended as the MVP develops.
+
+### Core node types
+
+- `Work` — scholarly publication; e.g. title, DOI, year, abstract, OpenAlex ID, source URL.
+- `Author` — researcher; e.g. name and OpenAlex ID.
+- `Institution` — university or research organization.
+- `Topic` — research concept or topic assigned to a work.
+- `Investigation` — a user's research question and its subtopics.
+- `Insight` — a candidate connection or finding produced by the workflow.
+
+### Relationships
+
+- `(Author)-[:AUTHORED]->(Work)`
+- `(Author)-[:AFFILIATED_WITH]->(Institution)`
+- `(Work)-[:CITES]->(Work)`
+- `(Work)-[:HAS_TOPIC]->(Topic)`
+- `(Investigation)-[:TARGETS]->(Topic)`
+- `(Insight)-[:SUPPORTED_BY]->(Work)`
+- `(Insight)-[:CONNECTS]->(Topic)`
+
+### Graph overview
+
+```mermaid
+flowchart LR
+    A[Author] -->|AUTHORED| W[Work]
+    A -->|AFFILIATED_WITH| I[Institution]
+    W1[Work] -->|CITES| W2[Work]
+    W -->|HAS_TOPIC| T[Topic]
+    Q[Investigation] -->|TARGETS| T
+    S[Insight] -->|SUPPORTED_BY| W
+    S -->|CONNECTS| T
+```
+
+A typical discovery path might look like:
+
+```mermaid
+flowchart TD
+    Q[Research question] --> T1[Data center waste heat]
+    T1 --> W1[Data center research paper]
+    W1 -->|shares topic / citation path| W2[District heating paper]
+    W2 --> T2[Urban heat networks]
+    T2 --> S[Evidence-backed interdisciplinary insight]
+    W1 --> S
+    W2 --> S
+```
+
+The second diagram illustrates the kind of bridge BridgeFinder aims to surface; it is an example workflow, not a claim about a preloaded result.
+
+## Multi-agent workflow
+
+- **Planner** — decomposes the question into searchable subtopics.
+- **Researcher** — retrieves relevant works and metadata from OpenAlex.
+- **Graph analyst** — explores graph neighborhoods and multi-hop paths in Neo4j.
+- **Critic / evidence checker** — verifies that each proposed connection is supported by sources.
+- **Synthesis** — produces a concise answer with explanations, graph paths, and references.
+
+LangGraph manages shared state and the sequence of steps. Neo4j is the structured knowledge layer; vector retrieval helps find semantically relevant works, while graph traversal exposes relationships that keyword or vector search alone may miss.
+
+## Technology
+
+- **Python** — application and agent implementation
+- **LangGraph** — multi-agent orchestration and state management
+- **Neo4j** — knowledge graph and graph queries
+- **Neo4j GraphRAG for Python** — hybrid vector and graph retrieval ([documentation](https://neo4j.com/docs/neo4j-graphrag-python/current/))
+- **OpenAlex** — primary scholarly metadata source ([API documentation](https://docs.openalex.org/))
+- **FastAPI** — backend API
+- **Docker** — reproducible local development and deployment
+
+## Getting started
+
+The project is under active development. Installation steps, environment variables, and run commands will be added as the MVP is implemented. For the first demo, use a small, bounded OpenAlex query and keep a compact local sample dataset as a fallback if the live API is unavailable.
+
+## Project goal
+
+Turn fragmented knowledge into connected intelligence, helping people discover ideas and opportunities that traditional search systems overlook.
+
