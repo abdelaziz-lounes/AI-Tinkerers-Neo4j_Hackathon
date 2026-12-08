@@ -461,3 +461,21 @@ The most compelling demonstration compares a conventional RAG approach with Brid
 BridgeFinder transforms fragmented research into connected intelligence.
 
 By combining multi-agent reasoning, scientific metadata, and Relate by Neo4j, we aim to help researchers and innovators discover meaningful connections that traditional document retrieval systems may overlook.
+
+---
+
+## Prototype (branche `anass/bridgefinder`) — graphe Relate + ponts entre domaines
+
+Fonctionne **sans clé API** : OpenAlex (sans clé, budget gratuit partagé ; clé optionnelle dans `OPENALEX_API_KEY`) + Relate (embarqué, aucun serveur).
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python tests/test_bridges.py                                   # test sans réseau (données fictives)
+python -m bridgefinder "data center waste heat recovery" "district heating networks"
+```
+Les réponses OpenAlex sont mises en cache dans `data/cache/` (démo rejouable hors ligne).
+
+**Ce que ça fait** : récupère des articles pour deux domaines A et B, les charge dans un graphe Relate (`Work`, `Author`, `Institution`, `Topic`, relations `AUTHORED`, `AFFILIATED_WITH`, `CITES`, `HAS_TOPIC`), puis cherche en Cypher (`shortestPath`) des **liens indirects** (référence partagée, co-auteur, institution commune) entre un article de A et un article de B qui ne se citent pas directement. Un contrôle à règles marque chaque pont « vérifié » si tous les maillons sont des entités nommées du graphe.
+
+**Limites connues** : A et B proches donnent des ponts via quelques articles-hubs (une limite de 2 ponts par hub est appliquée) ; la synthèse en langage naturel (LLM) et l'interface Streamlit ne sont pas encore faites ; pas de recherche vectorielle.

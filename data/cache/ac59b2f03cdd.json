@@ -1,0 +1,1901 @@
+[
+ {
+  "id": "W2006426983",
+  "title": "Energy consumption and economic analyses of a district heating network",
+  "year": 2013,
+  "url": "https://doi.org/10.1016/j.energy.2013.01.065",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Building Energy and Comfort Optimization",
+   "Optimal Power Flow Distribution"
+  ],
+  "authors": [
+   {
+    "id": "A5041421757",
+    "name": "Marouf Pirouti",
+    "institutions": [
+     {
+      "id": "I79510175",
+      "name": "Cardiff University"
+     }
+    ]
+   },
+   {
+    "id": "A5026368978",
+    "name": "Audrius Bagdanavičius",
+    "institutions": [
+     {
+      "id": "I79510175",
+      "name": "Cardiff University"
+     }
+    ]
+   },
+   {
+    "id": "A5063890598",
+    "name": "Janaka Bandara Ekanayake",
+    "institutions": [
+     {
+      "id": "I79510175",
+      "name": "Cardiff University"
+     }
+    ]
+   },
+   {
+    "id": "A5028040934",
+    "name": "Jianzhong Wu",
+    "institutions": [
+     {
+      "id": "I79510175",
+      "name": "Cardiff University"
+     }
+    ]
+   },
+   {
+    "id": "A5084132529",
+    "name": "Nick Jenkins",
+    "institutions": [
+     {
+      "id": "I79510175",
+      "name": "Cardiff University"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W393874675",
+   "W641392927",
+   "W1490961130",
+   "W1968581964",
+   "W1972270549",
+   "W1979616883",
+   "W1992453301",
+   "W1994330347",
+   "W2000174910",
+   "W2015945495",
+   "W2021706629",
+   "W2040113210",
+   "W2047295132",
+   "W2052133137",
+   "W2058729718",
+   "W2067838680",
+   "W2082646583",
+   "W2084901106",
+   "W2090413493",
+   "W2094615961",
+   "W2114696900",
+   "W2137826718",
+   "W2173293900",
+   "W2184453620",
+   "W2186807200",
+   "W2617806115",
+   "W3018124835"
+  ]
+ },
+ {
+  "id": "W2980632079",
+  "title": "Nonlinear optimization of district heating networks",
+  "year": 2020,
+  "url": "https://doi.org/10.1007/s11081-020-09549-0",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Advanced Optimization Algorithms Research",
+   "Optimization and Variational Analysis"
+  ],
+  "authors": [
+   {
+    "id": "A5026739880",
+    "name": "Richard T. Krug",
+    "institutions": [
+     {
+      "id": "I181369854",
+      "name": "Friedrich-Alexander-Universität Erlangen-Nürnberg"
+     }
+    ]
+   },
+   {
+    "id": "A5016940729",
+    "name": "Volker Mehrmann",
+    "institutions": [
+     {
+      "id": "I4577782",
+      "name": "Technische Universität Berlin"
+     }
+    ]
+   },
+   {
+    "id": "A5002857019",
+    "name": "Martin Schmidt",
+    "institutions": [
+     {
+      "id": "I89864525",
+      "name": "Universität Trier"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W120623816",
+   "W180478659",
+   "W217831350",
+   "W1002581643",
+   "W1489201815",
+   "W1712224752",
+   "W1970101292",
+   "W1974037049",
+   "W1979276453",
+   "W1989195679",
+   "W2006426983",
+   "W2011970986",
+   "W2021663509",
+   "W2031173576",
+   "W2040164128",
+   "W2059349165",
+   "W2071438867",
+   "W2097525234",
+   "W2122536692",
+   "W2123871098",
+   "W2215785441",
+   "W2226645363",
+   "W2265931251",
+   "W2300055972",
+   "W2477673028",
+   "W2479349391",
+   "W2557167654",
+   "W2614661877",
+   "W2619720867",
+   "W2768658772",
+   "W2775788246",
+   "W2803075050",
+   "W2805652975",
+   "W2904158721",
+   "W2905449693",
+   "W2946691012",
+   "W2961985520",
+   "W2971343580",
+   "W3108180963",
+   "W3132553771",
+   "W3162739755",
+   "W7030082112",
+   "W7030696694"
+  ]
+ },
+ {
+  "id": "W1489201815",
+  "title": "Predictive Control of a Complex District Heating Network",
+  "year": 2005,
+  "url": "https://doi.org/10.1109/cdc.2005.1583351",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Advanced Control Systems Optimization",
+   "Building Energy and Comfort Optimization"
+  ],
+  "authors": [
+   {
+    "id": "A5082269670",
+    "name": "Guillaume Sandou",
+    "institutions": [
+     {
+      "id": "I102475099",
+      "name": "Supélec"
+     }
+    ]
+   },
+   {
+    "id": "A5002998680",
+    "name": "Stéphane Font",
+    "institutions": [
+     {
+      "id": "I102475099",
+      "name": "Supélec"
+     }
+    ]
+   },
+   {
+    "id": "A5084462531",
+    "name": "Sihem Tebbani",
+    "institutions": [
+     {
+      "id": "I102475099",
+      "name": "Supélec"
+     }
+    ]
+   },
+   {
+    "id": "A5054444109",
+    "name": "A. Hiret",
+    "institutions": [
+     {
+      "id": "I4210143116",
+      "name": "Électricité de France (France)"
+     }
+    ]
+   },
+   {
+    "id": "A5006956962",
+    "name": "C. Mondon",
+    "institutions": [
+     {
+      "id": "I4210143116",
+      "name": "Électricité de France (France)"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W1561941139",
+   "W1972270549",
+   "W1986922155",
+   "W2014713134",
+   "W2022817883",
+   "W2074843499",
+   "W2155968078",
+   "W2592640598"
+  ]
+ },
+ {
+  "id": "W2041216989",
+  "title": "District Heating Network Design and Analysis",
+  "year": 2014,
+  "url": "https://doi.org/10.1016/j.egypro.2014.01.128",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Water Systems and Optimization",
+   "Optimal Power Flow Distribution"
+  ],
+  "authors": [
+   {
+    "id": "A5089926730",
+    "name": "Maria Alessandra Ancona",
+    "institutions": [
+     {
+      "id": "I9360294",
+      "name": "University of Bologna"
+     }
+    ]
+   },
+   {
+    "id": "A5084563721",
+    "name": "M. Bianchi",
+    "institutions": [
+     {
+      "id": "I9360294",
+      "name": "University of Bologna"
+     }
+    ]
+   },
+   {
+    "id": "A5066012097",
+    "name": "Lisa Branchini",
+    "institutions": [
+     {
+      "id": "I9360294",
+      "name": "University of Bologna"
+     }
+    ]
+   },
+   {
+    "id": "A5083225696",
+    "name": "F. Melino",
+    "institutions": [
+     {
+      "id": "I9360294",
+      "name": "University of Bologna"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W881241458",
+   "W1529117805",
+   "W1579730689",
+   "W2208260034",
+   "W2320135193",
+   "W7034385796"
+  ]
+ },
+ {
+  "id": "W2099419910",
+  "title": "Simulation and optimization of a CHP biomass plant and district heating network",
+  "year": 2014,
+  "url": "https://doi.org/10.1016/j.apenergy.2014.01.097",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Renewable energy and sustainable power systems",
+   "Forest Biomass Utilization and Management"
+  ],
+  "authors": [
+   {
+    "id": "A5005620690",
+    "name": "Kévin Sartor",
+    "institutions": [
+     {
+      "id": "I157674565",
+      "name": "University of Liège"
+     }
+    ]
+   },
+   {
+    "id": "A5012444905",
+    "name": "Sylvain Quoilin",
+    "institutions": [
+     {
+      "id": "I157674565",
+      "name": "University of Liège"
+     }
+    ]
+   },
+   {
+    "id": "A5064912644",
+    "name": "Pierre Dewallef",
+    "institutions": [
+     {
+      "id": "I157674565",
+      "name": "University of Liège"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W1550517167",
+   "W1551559507",
+   "W1564521666",
+   "W1585973949",
+   "W1595062156",
+   "W1975547648",
+   "W1981549449",
+   "W1992380090",
+   "W2047295132",
+   "W2058729718",
+   "W2070322404",
+   "W2332156194",
+   "W2988428703"
+  ]
+ },
+ {
+  "id": "W2888810637",
+  "title": "Demand side management in urban district heating networks",
+  "year": 2018,
+  "url": "https://doi.org/10.1016/j.apenergy.2018.08.105",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Building Energy and Comfort Optimization",
+   "Smart Grid Energy Management"
+  ],
+  "authors": [
+   {
+    "id": "A5067973270",
+    "name": "Hanmin Cai",
+    "institutions": [
+     {
+      "id": "I96673099",
+      "name": "Technical University of Denmark"
+     }
+    ]
+   },
+   {
+    "id": "A5024346130",
+    "name": "Charalampos Ziras",
+    "institutions": [
+     {
+      "id": "I96673099",
+      "name": "Technical University of Denmark"
+     }
+    ]
+   },
+   {
+    "id": "A5008688137",
+    "name": "Shi You",
+    "institutions": [
+     {
+      "id": "I96673099",
+      "name": "Technical University of Denmark"
+     }
+    ]
+   },
+   {
+    "id": "A5059972140",
+    "name": "Rongling Li",
+    "institutions": [
+     {
+      "id": "I96673099",
+      "name": "Technical University of Denmark"
+     }
+    ]
+   },
+   {
+    "id": "A5025753832",
+    "name": "Kristian Honoré",
+    "institutions": []
+   },
+   {
+    "id": "A5010709420",
+    "name": "Henrik W. Bindner",
+    "institutions": [
+     {
+      "id": "I96673099",
+      "name": "Technical University of Denmark"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W1933480233",
+   "W1986019117",
+   "W1987067545",
+   "W1993461091",
+   "W2006426983",
+   "W2025576305",
+   "W2029424421",
+   "W2032035304",
+   "W2038872716",
+   "W2040640105",
+   "W2046669664",
+   "W2069404071",
+   "W2085844159",
+   "W2089758604",
+   "W2090114421",
+   "W2094615961",
+   "W2112688502",
+   "W2150464095",
+   "W2155556726",
+   "W2179486134",
+   "W2211524011",
+   "W2212601503",
+   "W2303332576",
+   "W2401459159",
+   "W2405148980",
+   "W2536620281",
+   "W2582843567",
+   "W2583406171",
+   "W2588084795",
+   "W2596790550",
+   "W2606228004",
+   "W2606482506",
+   "W2612033239",
+   "W2616497172",
+   "W2620020859",
+   "W2622682201",
+   "W2725542081",
+   "W2731879999",
+   "W2747615942",
+   "W2748921697",
+   "W2767448197",
+   "W2770659634",
+   "W2773593280",
+   "W2780910958",
+   "W2787869712",
+   "W2789725435",
+   "W2791819801",
+   "W2792182799",
+   "W2792670560",
+   "W2795545401",
+   "W2888807371",
+   "W4301809524"
+  ]
+ },
+ {
+  "id": "W2303332576",
+  "title": "Transmission-Constrained Unit Commitment Considering Combined Electricity and District Heating Networks",
+  "year": 2015,
+  "url": "https://doi.org/10.1109/tste.2015.2500571",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Electric Power System Optimization",
+   "Optimal Power Flow Distribution"
+  ],
+  "authors": [
+   {
+    "id": "A5100363813",
+    "name": "Zhigang Li",
+    "institutions": [
+     {
+      "id": "I99065089",
+      "name": "Tsinghua University"
+     }
+    ]
+   },
+   {
+    "id": "A5009457440",
+    "name": "Wenchuan Wu",
+    "institutions": [
+     {
+      "id": "I99065089",
+      "name": "Tsinghua University"
+     }
+    ]
+   },
+   {
+    "id": "A5100334399",
+    "name": "Jianhui Wang",
+    "institutions": [
+     {
+      "id": "I1282105669",
+      "name": "Argonne National Laboratory"
+     }
+    ]
+   },
+   {
+    "id": "A5101884213",
+    "name": "Boming Zhang",
+    "institutions": [
+     {
+      "id": "I99065089",
+      "name": "Tsinghua University"
+     }
+    ]
+   },
+   {
+    "id": "A5100899499",
+    "name": "Taiyi Zheng",
+    "institutions": []
+   }
+  ],
+  "cites": [
+   "W1489201815",
+   "W1504604536",
+   "W1971148655",
+   "W1972270549",
+   "W1979276453",
+   "W2006457800",
+   "W2008087781",
+   "W2014144881",
+   "W2066329667",
+   "W2067108585",
+   "W2074289846",
+   "W2089953380",
+   "W2090413493",
+   "W2118578357",
+   "W2120809536",
+   "W2121509315",
+   "W2123489477",
+   "W2125630204",
+   "W2145334893",
+   "W2145744987",
+   "W2152282461",
+   "W2159613153",
+   "W2164741628",
+   "W2165530078",
+   "W2167242388",
+   "W2212601503",
+   "W2522875199",
+   "W2528541337",
+   "W7097907503"
+  ]
+ },
+ {
+  "id": "W1966483461",
+  "title": "Modeling the dynamic characteristics of a district heating network",
+  "year": 2012,
+  "url": "https://doi.org/10.1016/j.energy.2012.01.055",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Building Energy and Comfort Optimization",
+   "Advanced Control Systems Design"
+  ],
+  "authors": [
+   {
+    "id": "A5019302651",
+    "name": "Pengfei Jie",
+    "institutions": [
+     {
+      "id": "I162868743",
+      "name": "Tianjin University"
+     }
+    ]
+   },
+   {
+    "id": "A5032377491",
+    "name": "Shanshan Yuan",
+    "institutions": [
+     {
+      "id": "I4210135105",
+      "name": "China Academy of Building Research"
+     }
+    ]
+   },
+   {
+    "id": "A5080432490",
+    "name": "Neng Zhu",
+    "institutions": [
+     {
+      "id": "I162868743",
+      "name": "Tianjin University"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W290432400",
+   "W1965787573",
+   "W1971148655",
+   "W1977193697",
+   "W1978626135",
+   "W1983094890",
+   "W1994376849",
+   "W1994507692",
+   "W2005222406",
+   "W2008728542",
+   "W2015348001",
+   "W2019409877",
+   "W2022565076",
+   "W2022756373",
+   "W2026851584",
+   "W2029498944",
+   "W2036611492",
+   "W2042415011",
+   "W2044620864",
+   "W2054713799",
+   "W2068566455",
+   "W2069231475",
+   "W2069404071",
+   "W2075576101",
+   "W2083097871",
+   "W2086384343"
+  ]
+ },
+ {
+  "id": "W2890307721",
+  "title": "Buildings and a district heating network as thermal energy storages in the district heating system",
+  "year": 2018,
+  "url": "https://doi.org/10.1016/j.enbuild.2018.09.015",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Building Energy and Comfort Optimization",
+   "Phase Change Materials Research"
+  ],
+  "authors": [
+   {
+    "id": "A5011962351",
+    "name": "Michał Turski",
+    "institutions": [
+     {
+      "id": "I130294970",
+      "name": "Częstochowa University of Technology"
+     }
+    ]
+   },
+   {
+    "id": "A5082266589",
+    "name": "R. Sekret",
+    "institutions": [
+     {
+      "id": "I130294970",
+      "name": "Częstochowa University of Technology"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W299440806",
+   "W407123138",
+   "W781983888",
+   "W1169662847",
+   "W1562659498",
+   "W1619138065",
+   "W1903017786",
+   "W1967428699",
+   "W1978595576",
+   "W1983094890",
+   "W1999746262",
+   "W2001670988",
+   "W2005925604",
+   "W2008087781",
+   "W2014768206",
+   "W2021583326",
+   "W2022151692",
+   "W2031173576",
+   "W2038376661",
+   "W2055603026",
+   "W2077604648",
+   "W2086768914",
+   "W2093938910",
+   "W2102361535",
+   "W2113408001",
+   "W2123489477",
+   "W2127772141",
+   "W2201564216",
+   "W2212601503",
+   "W2252896423",
+   "W2300485648",
+   "W2303332576",
+   "W2338443192",
+   "W2473652771",
+   "W2521429051",
+   "W2588879219",
+   "W2594787851",
+   "W2612033239",
+   "W2737365752",
+   "W2780471442",
+   "W2792052349",
+   "W6946095655",
+   "W7164616994"
+  ]
+ },
+ {
+  "id": "W1989195679",
+  "title": "Large-Scale District Heating Network Optimization",
+  "year": 2014,
+  "url": "https://doi.org/10.1109/tsg.2013.2295856",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Optimal Power Flow Distribution",
+   "Electric Power System Optimization"
+  ],
+  "authors": [
+   {
+    "id": "A5073414086",
+    "name": "Johannes Dorfner",
+    "institutions": [
+     {
+      "id": "I62916508",
+      "name": "Technical University of Munich"
+     }
+    ]
+   },
+   {
+    "id": "A5002116092",
+    "name": "Thomas Hamacher",
+    "institutions": [
+     {
+      "id": "I62916508",
+      "name": "Technical University of Munich"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W1507852790",
+   "W2010599066",
+   "W2089991647",
+   "W2095119493",
+   "W2108777904",
+   "W2123748535",
+   "W2128291010",
+   "W2147758533",
+   "W2153504150",
+   "W2162511321",
+   "W2469016370",
+   "W2883143529",
+   "W7000278067",
+   "W7061352340"
+  ]
+ },
+ {
+  "id": "W2018328512",
+  "title": "Evaluation of energy and exergy losses in district heating network",
+  "year": 2004,
+  "url": "https://doi.org/10.1016/j.applthermaleng.2003.11.014",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Thermodynamic and Exergetic Analyses of Power and Cooling Systems",
+   "Heat Transfer and Optimization"
+  ],
+  "authors": [
+   {
+    "id": "A5088245138",
+    "name": "Kemal Çomaklı",
+    "institutions": [
+     {
+      "id": "I64134780",
+      "name": "Atatürk University"
+     }
+    ]
+   },
+   {
+    "id": "A5017878994",
+    "name": "Bedri Yüksel",
+    "institutions": [
+     {
+      "id": "I64134780",
+      "name": "Atatürk University"
+     }
+    ]
+   },
+   {
+    "id": "A5082159740",
+    "name": "Ömer Çomaklı",
+    "institutions": [
+     {
+      "id": "I64134780",
+      "name": "Atatürk University"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W1483256560",
+   "W1595062156",
+   "W1972270549",
+   "W2007319422",
+   "W2015129341",
+   "W2032399386",
+   "W2048213120",
+   "W2053555546",
+   "W2055875788",
+   "W2066174585",
+   "W2088601099"
+  ]
+ },
+ {
+  "id": "W1576567030",
+  "title": "Modelling and analysis of a district heating network",
+  "year": 2013,
+  "url": "https://openalex.org/W1576567030",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Optimal Power Flow Distribution",
+   "Building Energy and Comfort Optimization"
+  ],
+  "authors": [
+   {
+    "id": "A5041421757",
+    "name": "Marouf Pirouti",
+    "institutions": [
+     {
+      "id": "I79510175",
+      "name": "Cardiff University"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W641392927",
+   "W1482987035",
+   "W1490961130",
+   "W1608396780",
+   "W1939432666",
+   "W1967509014",
+   "W1972270549",
+   "W1972842717",
+   "W1979276453",
+   "W1979616883",
+   "W1991383452",
+   "W1992453301",
+   "W1994330347",
+   "W2000174910",
+   "W2015945495",
+   "W2018328512",
+   "W2020365010",
+   "W2040113210",
+   "W2047295132",
+   "W2052133137",
+   "W2058729718",
+   "W2066174585",
+   "W2067838680",
+   "W2082646583",
+   "W2084901106",
+   "W2090413493",
+   "W2094615961",
+   "W2098250790",
+   "W2114696900",
+   "W2137826718",
+   "W2173293900",
+   "W2184453620",
+   "W2186807200",
+   "W2186880598",
+   "W2617806115",
+   "W3040786191"
+  ]
+ },
+ {
+  "id": "W3214864659",
+  "title": "Solar heat storages in district heating networks",
+  "year": 2007,
+  "url": "https://openalex.org/W3214864659",
+  "topics": [
+   "Solar Thermal and Photovoltaic Systems",
+   "Integrated Energy Systems Optimization",
+   "Phase Change Materials Research"
+  ],
+  "authors": [
+   {
+    "id": "A5021416738",
+    "name": "Klaus Ellehauge",
+    "institutions": []
+   },
+   {
+    "id": "A5078274225",
+    "name": "Thomas Engberg Pedersen",
+    "institutions": []
+   }
+  ],
+  "cites": []
+ },
+ {
+  "id": "W2221467156",
+  "title": "Prosumers in district heating networks – A Swedish case study",
+  "year": 2015,
+  "url": "https://doi.org/10.1016/j.apenergy.2015.12.020",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Building Energy and Comfort Optimization",
+   "Renewable Energy and Sustainability"
+  ],
+  "authors": [
+   {
+    "id": "A5082481852",
+    "name": "Lisa Brange",
+    "institutions": [
+     {
+      "id": "I187531555",
+      "name": "Lund University"
+     }
+    ]
+   },
+   {
+    "id": "A5070077757",
+    "name": "Jessica Englund",
+    "institutions": [
+     {
+      "id": "I4210099883",
+      "name": "E.ON Sverige (Sweden)"
+     }
+    ]
+   },
+   {
+    "id": "A5028485370",
+    "name": "Patrick Lauenburg",
+    "institutions": [
+     {
+      "id": "I187531555",
+      "name": "Lund University"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W299440806",
+   "W407123138",
+   "W1838621122",
+   "W1968480934",
+   "W1968720580",
+   "W1985771806",
+   "W1989754268",
+   "W1996407814",
+   "W2000195920",
+   "W2029424421",
+   "W2036074165",
+   "W2038621246",
+   "W2042237552",
+   "W2045996642",
+   "W2049972743",
+   "W2055603026",
+   "W2055654953",
+   "W2058729718",
+   "W2074471427",
+   "W2080547308",
+   "W2083179923",
+   "W2085120083",
+   "W2086768914",
+   "W2086990263",
+   "W2087001996",
+   "W2091079037",
+   "W2092064863",
+   "W2118574933",
+   "W2146496052",
+   "W2741302341"
+  ]
+ },
+ {
+  "id": "W2747615942",
+  "title": "Modelling and optimising the marginal expansion of an existing district heating network",
+  "year": 2017,
+  "url": "https://doi.org/10.1016/j.energy.2017.08.066",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Optimal Power Flow Distribution",
+   "Forest Biomass Utilization and Management"
+  ],
+  "authors": [
+   {
+    "id": "A5021276321",
+    "name": "Axelle Delangle",
+    "institutions": [
+     {
+      "id": "I47508984",
+      "name": "Imperial College London"
+     }
+    ]
+   },
+   {
+    "id": "A5007853524",
+    "name": "Romain S.C. Lambert",
+    "institutions": [
+     {
+      "id": "I47508984",
+      "name": "Imperial College London"
+     }
+    ]
+   },
+   {
+    "id": "A5078158219",
+    "name": "Nilay Shah",
+    "institutions": [
+     {
+      "id": "I47508984",
+      "name": "Imperial College London"
+     }
+    ]
+   },
+   {
+    "id": "A5077119816",
+    "name": "Salvador Acha",
+    "institutions": [
+     {
+      "id": "I47508984",
+      "name": "Imperial College London"
+     }
+    ]
+   },
+   {
+    "id": "A5024979251",
+    "name": "Christos N. Markides",
+    "institutions": [
+     {
+      "id": "I47508984",
+      "name": "Imperial College London"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W578183573",
+   "W609957115",
+   "W1974636465",
+   "W2006426983",
+   "W2015945495",
+   "W2022222737",
+   "W2024625654",
+   "W2057197970",
+   "W2067838680",
+   "W2079219857",
+   "W2094615961",
+   "W2164066417",
+   "W2180779650",
+   "W2410458814",
+   "W2461455071",
+   "W2477406806",
+   "W2516610586",
+   "W2559273984",
+   "W4252621832",
+   "W7030144364"
+  ]
+ },
+ {
+  "id": "W1992857452",
+  "title": "Aggregated dynamic simulation model of district heating networks",
+  "year": 2002,
+  "url": "https://doi.org/10.1016/s0196-8904(01)00093-0",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Water Systems and Optimization",
+   "Building Energy and Comfort Optimization"
+  ],
+  "authors": [
+   {
+    "id": "A5001167332",
+    "name": "Helge V. Larsen",
+    "institutions": []
+   },
+   {
+    "id": "A5056271498",
+    "name": "Halldór Pálsson",
+    "institutions": [
+     {
+      "id": "I165368041",
+      "name": "University of Iceland"
+     }
+    ]
+   },
+   {
+    "id": "A5018503681",
+    "name": "Benny Bøhm",
+    "institutions": [
+     {
+      "id": "I96673099",
+      "name": "Technical University of Denmark"
+     }
+    ]
+   },
+   {
+    "id": "A5108626785",
+    "name": "Hans F. Ravn",
+    "institutions": []
+   }
+  ],
+  "cites": [
+   "W1601198758",
+   "W1972270549",
+   "W2522875199",
+   "W2528541337"
+  ]
+ },
+ {
+  "id": "W2212601503",
+  "title": "Combined Heat and Power Dispatch Considering Pipeline Energy Storage of District Heating Network",
+  "year": 2015,
+  "url": "https://doi.org/10.1109/tste.2015.2467383",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Electric Power System Optimization",
+   "Optimal Power Flow Distribution"
+  ],
+  "authors": [
+   {
+    "id": "A5101828711",
+    "name": "Zhigang Li",
+    "institutions": [
+     {
+      "id": "I99065089",
+      "name": "Tsinghua University"
+     }
+    ]
+   },
+   {
+    "id": "A5009457440",
+    "name": "Wenchuan Wu",
+    "institutions": [
+     {
+      "id": "I99065089",
+      "name": "Tsinghua University"
+     }
+    ]
+   },
+   {
+    "id": "A5062440795",
+    "name": "Mohammad Shahidehpour",
+    "institutions": [
+     {
+      "id": "I180949307",
+      "name": "Illinois Institute of Technology"
+     }
+    ]
+   },
+   {
+    "id": "A5100334399",
+    "name": "Jianhui Wang",
+    "institutions": [
+     {
+      "id": "I1282105669",
+      "name": "Argonne National Laboratory"
+     }
+    ]
+   },
+   {
+    "id": "A5101884213",
+    "name": "Boming Zhang",
+    "institutions": [
+     {
+      "id": "I99065089",
+      "name": "Tsinghua University"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W336089925",
+   "W1489201815",
+   "W1504604536",
+   "W1573252522",
+   "W1576567030",
+   "W1971148655",
+   "W1972270549",
+   "W1987628171",
+   "W2000323885",
+   "W2006457800",
+   "W2008087781",
+   "W2014144881",
+   "W2057658771",
+   "W2066329667",
+   "W2074289846",
+   "W2090413493",
+   "W2100601679",
+   "W2110733535",
+   "W2121509315",
+   "W2123871098",
+   "W2145744987",
+   "W2150348131",
+   "W2164807043",
+   "W2165530078",
+   "W2170344117",
+   "W2346127119",
+   "W2522875199",
+   "W2528541337",
+   "W7006013771"
+  ]
+ },
+ {
+  "id": "W2036270820",
+  "title": "Integrated management of cogeneration plants and district heating networks",
+  "year": 2012,
+  "url": "https://doi.org/10.1016/j.apenergy.2012.02.038",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Building Energy and Comfort Optimization",
+   "Thermodynamic and Exergetic Analyses of Power and Cooling Systems"
+  ],
+  "authors": [
+   {
+    "id": "A5072469981",
+    "name": "Alessandro Pini Prato",
+    "institutions": [
+     {
+      "id": "I83816512",
+      "name": "University of Genoa"
+     }
+    ]
+   },
+   {
+    "id": "A5073152207",
+    "name": "Fabrizio Strobino",
+    "institutions": [
+     {
+      "id": "I83816512",
+      "name": "University of Genoa"
+     }
+    ]
+   },
+   {
+    "id": "A5017690467",
+    "name": "Luigi Parodi Giusino",
+    "institutions": [
+     {
+      "id": "I83816512",
+      "name": "University of Genoa"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W1511765225",
+   "W1601198758",
+   "W1974664264",
+   "W1981549449",
+   "W1986395648",
+   "W1989524666",
+   "W1991528002",
+   "W1992857452",
+   "W1994376849",
+   "W1997330365",
+   "W2012639243",
+   "W2015940785",
+   "W2024397611",
+   "W2028143568",
+   "W2030512445",
+   "W2042415011",
+   "W2043250168",
+   "W2047295132",
+   "W2048769709",
+   "W2058397049",
+   "W2067983348",
+   "W2073466628",
+   "W2074843499",
+   "W2075262341",
+   "W2075783018",
+   "W2086567969",
+   "W2090413493",
+   "W2123265807",
+   "W2158978532",
+   "W2171808930",
+   "W2901470428",
+   "W4232086135",
+   "W7043746540"
+  ]
+ },
+ {
+  "id": "W2971343580",
+  "title": "Port-Hamiltonian Modeling of District Heating Networks",
+  "year": 2020,
+  "url": "https://doi.org/10.1007/978-3-030-53905-4_11",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Control and Stability of Dynamical Systems",
+   "Model Reduction and Neural Networks"
+  ],
+  "authors": [
+   {
+    "id": "A5076516484",
+    "name": "Sarah‐Alexa Hauschild",
+    "institutions": [
+     {
+      "id": "I89864525",
+      "name": "Universität Trier"
+     }
+    ]
+   },
+   {
+    "id": "A5049489686",
+    "name": "Nicole Marheineke",
+    "institutions": [
+     {
+      "id": "I89864525",
+      "name": "Universität Trier"
+     }
+    ]
+   },
+   {
+    "id": "A5016940729",
+    "name": "Volker Mehrmann",
+    "institutions": [
+     {
+      "id": "I4577782",
+      "name": "Technische Universität Berlin"
+     }
+    ]
+   },
+   {
+    "id": "A5033880198",
+    "name": "Jan Möhring",
+    "institutions": [
+     {
+      "id": "I3019415892",
+      "name": "Fraunhofer Institute for Industrial Mathematics"
+     }
+    ]
+   },
+   {
+    "id": "A5050810852",
+    "name": "Arbi Moses Badlyan",
+    "institutions": [
+     {
+      "id": "I4577782",
+      "name": "Technische Universität Berlin"
+     }
+    ]
+   },
+   {
+    "id": "A5060598042",
+    "name": "Markus Rein",
+    "institutions": [
+     {
+      "id": "I3019415892",
+      "name": "Fraunhofer Institute for Industrial Mathematics"
+     }
+    ]
+   },
+   {
+    "id": "A5002857019",
+    "name": "Martin Schmidt",
+    "institutions": [
+     {
+      "id": "I89864525",
+      "name": "Universität Trier"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W1002581643",
+   "W1504222318",
+   "W1551480811",
+   "W1983639022",
+   "W1997447880",
+   "W2001290675",
+   "W2034976587",
+   "W2064584027",
+   "W2070912377",
+   "W2081962346",
+   "W2096876511",
+   "W2098524333",
+   "W2126247983",
+   "W2170448165",
+   "W2298552881",
+   "W2326406957",
+   "W2519437568",
+   "W2555311818",
+   "W2572383144",
+   "W2607898534",
+   "W2615591375",
+   "W2726079487",
+   "W2775788246",
+   "W2784097721",
+   "W2789597342",
+   "W2796618235",
+   "W2803075050",
+   "W2884445771",
+   "W2887101385",
+   "W2895839777",
+   "W2900230678",
+   "W2922851205",
+   "W2942596177",
+   "W2946691012",
+   "W2961985520",
+   "W2963870191",
+   "W2968560969",
+   "W2969444582",
+   "W2969954540",
+   "W2985766210",
+   "W3021128674",
+   "W3113086510",
+   "W3162739755",
+   "W4234557557"
+  ]
+ },
+ {
+  "id": "W4410474720",
+  "title": "Data center waste heat for district heating networks: A review",
+  "year": 2025,
+  "url": "https://doi.org/10.1016/j.rser.2025.115863",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Thermodynamic and Exergetic Analyses of Power and Cooling Systems",
+   "Heat Transfer and Optimization"
+  ],
+  "authors": [
+   {
+    "id": "A5057967610",
+    "name": "Xiaolei Yuan",
+    "institutions": [
+     {
+      "id": "I9927081",
+      "name": "Aalto University"
+     }
+    ]
+   },
+   {
+    "id": "A5100370776",
+    "name": "Jiayi Liu",
+    "institutions": [
+     {
+      "id": "I9927081",
+      "name": "Aalto University"
+     }
+    ]
+   },
+   {
+    "id": "A5070976223",
+    "name": "Sijia Sun",
+    "institutions": [
+     {
+      "id": "I4391768177",
+      "name": "State Key Laboratory of Subtropical Building Science"
+     },
+     {
+      "id": "I90610280",
+      "name": "South China University of Technology"
+     },
+     {
+      "id": "I9927081",
+      "name": "Aalto University"
+     }
+    ]
+   },
+   {
+    "id": "A5057916709",
+    "name": "Xiaojie Lin",
+    "institutions": [
+     {
+      "id": "I76130692",
+      "name": "Zhejiang University"
+     }
+    ]
+   },
+   {
+    "id": "A5043550279",
+    "name": "Xiaojun Fan",
+    "institutions": []
+   },
+   {
+    "id": "A5011278404",
+    "name": "Weixin Zhao",
+    "institutions": [
+     {
+      "id": "I9927081",
+      "name": "Aalto University"
+     }
+    ]
+   },
+   {
+    "id": "A5070639849",
+    "name": "Risto Kosonen",
+    "institutions": [
+     {
+      "id": "I9927081",
+      "name": "Aalto University"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W1159590899",
+   "W1977513975",
+   "W1988553127",
+   "W1997015907",
+   "W2020428443",
+   "W2033106003",
+   "W2055603026",
+   "W2086320881",
+   "W2173292299",
+   "W2221467156",
+   "W2598305862",
+   "W2607844604",
+   "W2753582940",
+   "W2790042707",
+   "W2794651774",
+   "W2803840183",
+   "W2808076419",
+   "W2888972746",
+   "W2894938335",
+   "W2898825143",
+   "W2904098470",
+   "W2964523010",
+   "W2975082460",
+   "W2989694249",
+   "W3000045421",
+   "W3008172105",
+   "W3012525936",
+   "W3015460384",
+   "W3100444696",
+   "W3107869924",
+   "W3109097803",
+   "W3113305566",
+   "W3150604001",
+   "W3185434830",
+   "W3188729813",
+   "W3210026373",
+   "W4200157433",
+   "W4200580269",
+   "W4206920745",
+   "W4213084196",
+   "W4281671342",
+   "W4292110904",
+   "W4292553284",
+   "W4313479873",
+   "W4381490614",
+   "W4382363316",
+   "W4383046909",
+   "W4386384970",
+   "W4386988814",
+   "W4387252196",
+   "W4388163303",
+   "W4398201964",
+   "W4399556801",
+   "W7034538589"
+  ]
+ },
+ {
+  "id": "W2465334899",
+  "title": "Experimental validation of heat transport modelling in district heating networks",
+  "year": 2017,
+  "url": "https://doi.org/10.1016/j.energy.2017.02.161",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Heat Transfer and Numerical Methods",
+   "Building Energy and Comfort Optimization"
+  ],
+  "authors": [
+   {
+    "id": "A5005620690",
+    "name": "Kévin Sartor",
+    "institutions": [
+     {
+      "id": "I157674565",
+      "name": "University of Liège"
+     }
+    ]
+   },
+   {
+    "id": "A5064912644",
+    "name": "Pierre Dewallef",
+    "institutions": [
+     {
+      "id": "I157674565",
+      "name": "University of Liège"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W387005317",
+   "W1496062856",
+   "W1564521666",
+   "W1567265551",
+   "W1747612108",
+   "W1979276453",
+   "W1987067545",
+   "W1990285958",
+   "W1991999695",
+   "W2008967637",
+   "W2035251739",
+   "W2069606612",
+   "W2083755382",
+   "W2085789938",
+   "W2095476382",
+   "W2099419910",
+   "W2200391835",
+   "W2229257135",
+   "W2324591127",
+   "W2332156194",
+   "W2592687996",
+   "W2902975186",
+   "W3172129515",
+   "W7002615300"
+  ]
+ },
+ {
+  "id": "W2047011871",
+  "title": "An Optimization Procedure for District Heating Networks",
+  "year": 2014,
+  "url": "https://doi.org/10.1016/j.egypro.2014.11.1107",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Optimal Power Flow Distribution",
+   "Renewable energy and sustainable power systems"
+  ],
+  "authors": [
+   {
+    "id": "A5089926730",
+    "name": "Maria Alessandra Ancona",
+    "institutions": [
+     {
+      "id": "I9360294",
+      "name": "University of Bologna"
+     }
+    ]
+   },
+   {
+    "id": "A5083225696",
+    "name": "F. Melino",
+    "institutions": [
+     {
+      "id": "I9360294",
+      "name": "University of Bologna"
+     }
+    ]
+   },
+   {
+    "id": "A5091853261",
+    "name": "A. Peretto",
+    "institutions": [
+     {
+      "id": "I9360294",
+      "name": "University of Bologna"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W2031124758",
+   "W2041216989",
+   "W7034385796"
+  ]
+ },
+ {
+  "id": "W2029424421",
+  "title": "Energy and exergy analysis of low temperature district heating network",
+  "year": 2012,
+  "url": "https://doi.org/10.1016/j.energy.2012.03.056",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Thermodynamic and Exergetic Analyses of Power and Cooling Systems",
+   "Building Energy and Comfort Optimization"
+  ],
+  "authors": [
+   {
+    "id": "A5100325322",
+    "name": "Hongwei Li",
+    "institutions": [
+     {
+      "id": "I96673099",
+      "name": "Technical University of Denmark"
+     }
+    ]
+   },
+   {
+    "id": "A5089685912",
+    "name": "Svend Svendsen",
+    "institutions": [
+     {
+      "id": "I96673099",
+      "name": "Technical University of Denmark"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W1972842717",
+   "W1979246223",
+   "W1979616883",
+   "W2003004516",
+   "W2006211331",
+   "W2018328512",
+   "W2025870116",
+   "W2039736949",
+   "W2057197970",
+   "W2058729718",
+   "W2061540513",
+   "W2066174585",
+   "W2081381287",
+   "W2131497430",
+   "W2183731385",
+   "W2399346741",
+   "W2532376362",
+   "W2617806115",
+   "W2621964901"
+  ]
+ },
+ {
+  "id": "W2795382728",
+  "title": "A review of leakage detection methods for district heating networks",
+  "year": 2018,
+  "url": "https://doi.org/10.1016/j.applthermaleng.2018.04.010",
+  "topics": [
+   "Water Systems and Optimization",
+   "Integrated Energy Systems Optimization",
+   "Structural Integrity and Reliability Analysis"
+  ],
+  "authors": [
+   {
+    "id": "A5046902140",
+    "name": "Shoujun Zhou",
+    "institutions": [
+     {
+      "id": "I44445938",
+      "name": "Shandong Jianzhu University"
+     }
+    ]
+   },
+   {
+    "id": "A5031520161",
+    "name": "Zheng D. O’Neill",
+    "institutions": [
+     {
+      "id": "I17301866",
+      "name": "University of Alabama"
+     }
+    ]
+   },
+   {
+    "id": "A5063060143",
+    "name": "Charles O’Neill",
+    "institutions": [
+     {
+      "id": "I17301866",
+      "name": "University of Alabama"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W819699212",
+   "W1413383838",
+   "W1819307850",
+   "W1972656492",
+   "W1982204981",
+   "W1983352570",
+   "W1991272967",
+   "W1996794844",
+   "W2003674705",
+   "W2009319005",
+   "W2033863168",
+   "W2036946577",
+   "W2037598017",
+   "W2038692147",
+   "W2043056233",
+   "W2055603026",
+   "W2057679984",
+   "W2066360774",
+   "W2071740208",
+   "W2074701734",
+   "W2080212330",
+   "W2080997138",
+   "W2087325009",
+   "W2099419910",
+   "W2189709317",
+   "W2197258078",
+   "W2311515739",
+   "W2322925303",
+   "W2341309435",
+   "W2342979346",
+   "W2350214657",
+   "W2354972518",
+   "W2357567553",
+   "W2375703624",
+   "W2396208726",
+   "W2461315544",
+   "W2465311012",
+   "W2472941102",
+   "W2494004735",
+   "W2500431102",
+   "W2510719730",
+   "W2516588358",
+   "W2549953652",
+   "W2595798233"
+  ]
+ },
+ {
+  "id": "W2619035245",
+  "title": "Function method for dynamic temperature simulation of district heating network",
+  "year": 2017,
+  "url": "https://doi.org/10.1016/j.applthermaleng.2017.05.083",
+  "topics": [
+   "Integrated Energy Systems Optimization",
+   "Heat Transfer and Numerical Methods",
+   "Building Energy and Comfort Optimization"
+  ],
+  "authors": [
+   {
+    "id": "A5112913108",
+    "name": "Jinfu Zheng",
+    "institutions": [
+     {
+      "id": "I204983213",
+      "name": "Harbin Institute of Technology"
+     }
+    ]
+   },
+   {
+    "id": "A5081442336",
+    "name": "Zhigang Zhou",
+    "institutions": [
+     {
+      "id": "I204983213",
+      "name": "Harbin Institute of Technology"
+     }
+    ]
+   },
+   {
+    "id": "A5101102544",
+    "name": "Jianing Zhao",
+    "institutions": [
+     {
+      "id": "I204983213",
+      "name": "Harbin Institute of Technology"
+     }
+    ]
+   },
+   {
+    "id": "A5109000194",
+    "name": "Jinda Wang",
+    "institutions": [
+     {
+      "id": "I204983213",
+      "name": "Harbin Institute of Technology"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   "W1823189576",
+   "W1966483461",
+   "W1971148655",
+   "W1976480340",
+   "W1987067545",
+   "W1990285958",
+   "W1994376849",
+   "W2001301470",
+   "W2001433181",
+   "W2018328512",
+   "W2021663509",
+   "W2163373738",
+   "W2221758810",
+   "W2293890484",
+   "W2474749086",
+   "W2520073805",
+   "W2522875199",
+   "W2525640862",
+   "W2528541337",
+   "W2743350769"
+  ]
+ }
+]
