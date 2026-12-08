@@ -2,6 +2,7 @@
 
 POST /api/investigate  {question, provider?, api_key?}  -> flux d'événements (Server-Sent Events) de l'enquête
 GET  /api/history      -> enquêtes passées (mémoire persistante dans le graphe Relate)
+GET  /api/investigation/<id> -> enquête complète relue depuis le graphe (domaines, ponts, réponse), sans rien relancer
 GET  /api/graph/<id>   -> sous-graphe d'une enquête (ses ponts) pour l'affichage
 GET  /                 -> interface (web/)
 """
@@ -13,7 +14,7 @@ import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from bridgefinder.db import Graph
-from bridgefinder.investigate import history, investigate
+from bridgefinder.investigate import history, investigate, load_investigation
 
 WEB = pathlib.Path(__file__).parent / "web"
 PACE = float(os.getenv("BF_PACE", "0.45"))  # petite pause d'animation entre les agents (0 pour la couper)
@@ -45,6 +46,9 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path == "/api/history":
             return self._json(history(GRAPH))
+        if path.startswith("/api/investigation/"):
+            data = load_investigation(GRAPH, path.rsplit("/", 1)[-1])
+            return self._json(data) if data else self._json({"error": "not found"}, 404)
         if path.startswith("/api/graph/"):
             return self._json(subgraph(GRAPH, path.rsplit("/", 1)[-1]))
         if path == "/api/health":

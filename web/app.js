@@ -207,7 +207,7 @@ function bridgeNodes(b, delayBase, animated, hubs) {
     gv.addEdge(sub, prev[0], "IN_DOMAIN", 0); gv.addEdge(tgt, prev[prev.length - 1], "IN_DOMAIN", d(b.chain.length));
   }
 }
-function addBridge(ev) {
+function addBridge(ev, replay) {
   const b = ev; R.bridges.push(b); const i = R.bridges.length - 1;
   const col = colorFor(b.domain), first = b.chain[0].name, last = b.chain[b.chain.length - 1].name;
   const btn = document.createElement("button"); btn.className = "bridge"; btn.dataset.i = i;
@@ -215,6 +215,7 @@ function addBridge(ev) {
     <div class="t">${esc(trunc(first, 70))} <em>↔</em> ${esc(trunc(last, 70))}</div>`;
   btn.onclick = () => selectBridge(i); $("#bridges").appendChild(btn); $("#bridgeCount").textContent = R.bridges.length;
   if (mode === "overview") bridgeNodes(b, 0, true, true);
+  if (replay) return;
   if (i === 0) gain(b.xp, "premier pont trouvé"); else gain(b.xp, b.verified ? "pont vérifié" : "pont trouvé");
 }
 function selectBridge(i) {
@@ -270,8 +271,8 @@ async function renderHist() {
   try {
     const rows = await (await fetch("/api/history")).json();
     $("#p-his").innerHTML = '<p class="muted" style="margin-bottom:10px">Chaque enquête, ses agents et ses ponts sont conservés dans le graphe Relate : c\'est la mémoire partagée des agents.</p>' +
-      (rows.length ? rows.map((r) => `<button class="hist" data-q="${esc(r.question)}">${esc(trunc(r.question, 80))}<small>${r.bridges} pont(s) mémorisé(s)</small></button>`).join("") : '<p class="muted">Aucune enquête mémorisée.</p>');
-    document.querySelectorAll(".hist").forEach((b) => b.onclick = () => { $("#q").value = b.dataset.q; $("#q").focus(); });
+      (rows.length ? rows.map((r) => `<button class="hist" data-id="${esc(r.id)}">${esc(trunc(r.question, 80))}<small>${r.bridges} pont(s) · cliquer pour rouvrir</small></button>`).join("") : '<p class="muted">Aucune enquête mémorisée.</p>');
+    document.querySelectorAll(".hist").forEach((b) => b.onclick = () => reopen(b.dataset.id));
   } catch (e) { $("#p-his").innerHTML = '<p class="muted">Mémoire indisponible.</p>'; }
 }
 
@@ -305,6 +306,19 @@ async function ask(q) {
     }
   } catch (e) { showErr(e.message || "Connexion perdue"); }
   running = false; $("#go").disabled = false;
+}
+async function reopen(id) {
+  if (running) return;
+  const r = await fetch("/api/investigation/" + id); if (!r.ok) { toast("Enquête introuvable"); return; }
+  const d = await r.json(); $("#q").value = d.question; newRun(d.question);
+  AGENTS.forEach((a) => setAgent(a, "done", "Relu depuis la mémoire du graphe"));
+  if (d.domains) handle({ type: "domains", ...d.domains });
+  d.bridges.forEach((b) => { addBridge(b, true); });
+  if (d.answer) { R.summary = d.answer; renderSummary(d.answer); }
+  else $("#p-syn").innerHTML = '<p class="muted">Pas de réponse enregistrée pour cette enquête (créée avant cette fonction).</p>';
+  gv.reset("force"); overview();
+  document.querySelector('.tab[data-tab="syn"]').click();
+  toast("Enquête relue depuis le graphe Relate · rien n'a été relancé");
 }
 function showErr(m) { const e = $("#err"); e.textContent = m; e.hidden = false; }
 function handle(ev) {

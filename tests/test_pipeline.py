@@ -49,6 +49,14 @@ def test_pipeline():
         assert g.run("MATCH (:Agent)-[:PERFORMED]->(t:AgentTask) RETURN count(t) AS n")[0]["n"] == 5
         assert g.run("MATCH (:AgentTask)-[:DEPENDS_ON]->(:AgentTask) RETURN count(*) AS n")[0]["n"] == 4
         assert g.run("MATCH (:Insight)-[:SUPPORTED_BY]->(:Work) RETURN count(*) AS n")[0]["n"] >= 4
+        # mémoire rejouable : l'enquête se relit depuis le graphe (domaines, ponts dans l'ordre, réponse reliée aux ponts)
+        back = inv.load_investigation(g, evs[-1]["investigation"])
+        assert back["question"] == "question fictive" and back["domains"]["subject"]["id"]
+        assert [b["chain"] for b in back["bridges"]] == [b["chain"] for b in bridges]
+        summ = next(e for e in evs if e["type"] == "summary")
+        assert back["answer"]["text"] == summ["text"] and back["answer"]["mode"] == "template"
+        assert g.run("MATCH (:Answer)-[:CITES]->(s:Insight) RETURN count(s) AS n")[0]["n"] >= 1
+        assert inv.load_investigation(g, "inconnu") is None
         assert inv.history(g)[0] == {"id": evs[-1]["investigation"], "question": "question fictive", "bridges": len(bridges)}
         # idempotence : une 2e enquête ne duplique pas les articles
         list(inv.investigate("question fictive", g))

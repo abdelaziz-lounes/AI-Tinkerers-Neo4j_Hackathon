@@ -4,6 +4,8 @@
 Agents : Planificateur (découpe la question en domaines voisins) -> Chercheur (OpenAlex) ->
 Analyste du graphe (chemins dans Relate) -> Critique (vérification à règles) -> Synthèse.
 """
+import json
+import re
 import time
 import uuid
 from collections import Counter
@@ -78,6 +80,8 @@ def investigate(question: str, graph: Graph, provider: str | None = None, api_ke
         explored = {k: v for k, v in explored.items() if v}
         total = len(seed) + sum(len(v) for v in explored.values())
         inv = start_investigation(graph, question, seed, explored)
+        graph.run("MATCH (i:Investigation {id:$i}) SET i.domains=$d", i=inv,
+                  d=json.dumps({"subject": subject, "neighbors": neighbors}, ensure_ascii=False))
         t0 = _task(graph, inv, "Planificateur", f"Découpe : {subject['name']} + {len(neighbors)} domaines voisins")
         t1 = _task(graph, inv, "Chercheur", f"{total} articles chargés dans le graphe", t0)
         yield step("Chercheur", "done", f"{total} articles chargés dans le graphe Relate.")
@@ -90,8 +94,9 @@ def investigate(question: str, graph: Graph, provider: str | None = None, api_ke
         yield step("Critique", "start", "Je vérifie que chaque chemin est complet et nommé…")
         ok = [b for b in bridges if b["verified"]]
         t3 = _task(graph, inv, "Critique", f"{len(ok)}/{len(bridges)} ponts vérifiés", t2)
+        insight_ids = []
         for i, b in enumerate(bridges):
-            _save_insight(graph, inv, b, {n["name"]: n["id"] for n in neighbors})
+            insight_ids.append(_save_insight(graph, inv, b, {n["name"]: n["id"] for n in neighbors}, i))
             yield {"type": "bridge", "index": i, **b}
         yield step("Critique", "done", f"{len(ok)} pont(s) vérifié(s) sur {len(bridges)}.")
 
@@ -103,7 +108,8 @@ def investigate(question: str, graph: Graph, provider: str | None = None, api_ke
             abstracts = {}
         syn = synthesize(question, ", ".join(n["name"] for n in neighbors), bridges, provider=provider, api_key=api_key,
                          abstracts=abstracts)
-        _task(graph, inv, "Synthèse", f"Synthèse ({syn['mode']})", t3)
+        _task(graph, inv, "Synthèse", f"Réponse ({syn['mode']})", t3)
+        _save_answer(graph, inv, syn, insight_ids)
         yield {"type": "summary", **syn}
         yield step("Synthèse", "done", "Réponse prête.")
         yield {"type": "done", "investigation": inv, "articles": total, "bridges": len(bridges), "verified": len(ok),
@@ -112,12 +118,13 @@ def investigate(question: str, graph: Graph, provider: str | None = None, api_ke
         yield {"type": "error", "msg": f"Échec de l'enquête ({type(e).__name__}). Réessaie ; si OpenAlex est saturé, utilise une question déjà en cache."}
 
 
-def _save_insight(graph: Graph, inv: str, b: dict, domain_ids: dict[str, str]):
+def _save_insight(graph: Graph, inv: str, b: dict, domain_ids: dict[str, str], idx: int = 0) -> str:
     iid = uuid.uuid4().hex[:10]
     first, last = b["chain"][0]["name"], b["chain"][-1]["name"]
     graph.run("""MATCH (i:Investigation {id:$inv})
-                 CREATE (s:Insight {id:$id, text:$t, hops:$h, verified:$v, domain:$d, created:datetime()}),
-                        (i)-[:HAS_INSIGHT]->(s)""", inv=inv, id=iid, t=f"{first} ↔ {last}", h=b["hops"], v=b["verified"], d=b["domain"])
+                 CREATE (s:Insight {id:$id, text:$t, hops:$h, verified:$v, domain:$d, idx:$x, payload:$p, created:datetime()}),
+                        (i)-[:HAS_INSIGHT]->(s)""", inv=inv, id=iid, t=f"{first} ↔ {last}", h=b["hops"], v=b["verified"],
+              d=b["domain"], x=idx, p=json.dumps(b, ensure_ascii=False))
     for n in b["chain"]:
         if n["kind"] == "Work":
             graph.run("MATCH (s:Insight {id:$s}), (w:Work {id:$w}) MERGE (s)-[:SUPPORTED_BY]->(w)", s=iid, w=n["id"])
@@ -126,6 +133,33 @@ def _save_insight(graph: Graph, inv: str, b: dict, domain_ids: dict[str, str]):
                           w=n["id"], t=n["name"], u=n.get("url"))
     if b["domain"] in domain_ids:
         graph.run("MATCH (s:Insight {id:$s}), (d:Domain {id:$d}) MERGE (s)-[:CONNECTS]->(d)", s=iid, d=domain_ids[b["domain"]])
+    return iid
+
+
+def _save_answer(graph: Graph, inv: str, syn: dict, insight_ids: list[str]) -> None:
+    """La réponse est un nœud du graphe, relié à l'enquête et aux ponts qu'elle cite : mémoire rejouable."""
+    aid = uuid.uuid4().hex[:10]
+    graph.run("""MATCH (i:Investigation {id:$i})
+                 CREATE (a:Answer {id:$a, text:$t, mode:$m, note:$n, created:datetime()}), (i)-[:HAS_ANSWER]->(a)""",
+              i=inv, a=aid, t=syn["text"], m=syn["mode"], n=syn.get("note") or "")
+    for n in {int(x) for x in re.findall(r"\[pont (\d+)\]", syn["text"])}:
+        if 1 <= n <= len(insight_ids):
+            graph.run("MATCH (a:Answer {id:$a}), (s:Insight {id:$s}) MERGE (a)-[:CITES]->(s)", a=aid, s=insight_ids[n - 1])
+
+
+def load_investigation(graph: Graph, inv_id: str) -> dict | None:
+    """Rouvre une enquête depuis le graphe (sans rien relancer) : domaines, ponts dans l'ordre, réponse."""
+    head = graph.run("MATCH (i:Investigation {id:$i}) RETURN i.question AS q, i.domains AS d", i=inv_id)
+    if not head:
+        return None
+    rows = graph.run("""MATCH (:Investigation {id:$i})-[:HAS_INSIGHT]->(s:Insight)
+                        RETURN s.payload AS p, s.idx AS x ORDER BY x""", i=inv_id)
+    ans = graph.run("""MATCH (:Investigation {id:$i})-[:HAS_ANSWER]->(a:Answer)
+                       RETURN a.text AS text, a.mode AS mode, a.note AS note LIMIT 1""", i=inv_id)
+    doms = json.loads(head[0]["d"]) if head[0]["d"] else None
+    return {"id": inv_id, "question": head[0]["q"], "domains": doms,
+            "bridges": [json.loads(r["p"]) for r in rows if r["p"]],
+            "answer": ({"text": ans[0]["text"], "mode": ans[0]["mode"], "note": ans[0]["note"] or None} if ans else None)}
 
 
 def history(graph: Graph, limit: int = 20) -> list[dict]:
