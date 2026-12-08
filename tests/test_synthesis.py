@@ -11,6 +11,25 @@ BR = [{"hops": 2, "verified": True, "chain": [{"id": "W1", "kind": "Work", "name
                                               {"id": "W2", "kind": "Work", "name": "Fictif B"}]}]
 
 
+def test_answer_grounded_on_abstracts():
+    ab = {"W1": "La chaleur fatale alimente des réseaux urbains. Autre phrase.", "W2": "Valorisation de déchets."}
+    t = synthesis.template_summary("q", "d", BR, ab)
+    assert "Valorisation de déchets." in t and "Autre phrase" not in t  # extrait, pas reformulé
+    seen = {}
+    orig = synthesis._post
+    try:
+        def fake(url, headers, body):
+            seen["prompt"] = body["messages"][0]["content"]
+            return {"content": [{"type": "text", "text": "Réponse [pont 1]."}]}
+        synthesis._post = fake
+        r = synthesis.synthesize("Comment réutiliser la chaleur ?", "d", BR, provider="anthropic", api_key="k", abstracts=ab)
+        assert r["mode"] == "llm:anthropic"
+        assert "Comment réutiliser la chaleur ?" in seen["prompt"] and "La chaleur fatale alimente" in seen["prompt"]
+    finally:
+        synthesis._post = orig
+    print("OK réponse")
+
+
 def test_synthesis():
     for k in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY"):
         os.environ.pop(k, None)
@@ -38,3 +57,4 @@ def test_synthesis():
 
 if __name__ == "__main__":
     test_synthesis()
+    test_answer_grounded_on_abstracts()

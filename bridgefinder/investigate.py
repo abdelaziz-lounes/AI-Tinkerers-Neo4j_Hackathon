@@ -95,11 +95,17 @@ def investigate(question: str, graph: Graph, provider: str | None = None, api_ke
             yield {"type": "bridge", "index": i, **b}
         yield step("Critique", "done", f"{len(ok)} pont(s) vérifié(s) sur {len(bridges)}.")
 
-        yield step("Synthèse", "start", "Je rédige la synthèse à partir des seuls ponts trouvés…")
-        syn = synthesize(question, ", ".join(n["name"] for n in neighbors), bridges, provider=provider, api_key=api_key)
+        yield step("Synthèse", "start", "Je réponds à la question à partir des ponts et des résumés des articles…")
+        wanted = sorted({n["id"] for b in bridges[:5] for n in b["chain"] if n["kind"] == "Work"})
+        try:
+            abstracts = openalex.fetch_abstracts(wanted)  # contenu des sources : sans lui, aucune réponse sur le fond
+        except Exception:
+            abstracts = {}
+        syn = synthesize(question, ", ".join(n["name"] for n in neighbors), bridges, provider=provider, api_key=api_key,
+                         abstracts=abstracts)
         _task(graph, inv, "Synthèse", f"Synthèse ({syn['mode']})", t3)
         yield {"type": "summary", **syn}
-        yield step("Synthèse", "done", "Synthèse prête.")
+        yield step("Synthèse", "done", "Réponse prête.")
         yield {"type": "done", "investigation": inv, "articles": total, "bridges": len(bridges), "verified": len(ok),
                "xp": sum(b["xp"] for b in bridges)}
     except Exception as e:  # réseau / quota OpenAlex, etc. : message clair, pas de trace côté utilisateur

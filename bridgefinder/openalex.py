@@ -85,3 +85,24 @@ def fetch_titles(ids: list[str]) -> dict[str, dict]:
             if w.get("title"):
                 out[_short(w["id"])] = {"title": w["title"], "url": w.get("doi") or f"https://openalex.org/{_short(w['id'])}"}
     return out
+
+
+def _abstract(inv: dict | None, limit: int = 900) -> str:
+    """OpenAlex fournit le résumé sous forme d'index inversé {mot: [positions]} : on le remet dans l'ordre."""
+    if not inv:
+        return ""
+    words = {pos: w for w, poss in inv.items() for pos in poss}
+    return " ".join(words[i] for i in sorted(words))[:limit]
+
+
+def fetch_abstracts(ids: list[str]) -> dict[str, str]:
+    """Résumé (tronqué) d'articles par identifiant, pour ancrer la réponse sur le contenu des sources."""
+    out = {}
+    for i in range(0, len(ids), 50):
+        batch = ids[i:i + 50]
+        params = {"filter": "openalex:" + "|".join(batch), "per-page": 50, "select": "id,abstract_inverted_index"}
+        for w in _get(params, "abstracts|" + "|".join(batch))["results"]:
+            text = _abstract(w.get("abstract_inverted_index"))
+            if text:
+                out[_short(w["id"])] = text
+    return out

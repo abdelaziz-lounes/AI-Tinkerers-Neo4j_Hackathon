@@ -1,8 +1,8 @@
-"""Synthèse en langage naturel des ponts trouvés.
+"""Réponse en langage naturel à la question, ancrée sur les ponts et les résumés des articles.
 
 - Sans clé : synthèse déterministe à partir des chemins du graphe (aucun appel externe).
-- Avec clé (Anthropic ou OpenAI) : un LLM rédige la synthèse, mais UNIQUEMENT à partir des ponts fournis
-  (il ne connaît que les titres : il doit présenter chaque lien comme une hypothèse et citer [pont n]).
+- Avec clé (Anthropic ou OpenAI) : un LLM répond à la question, mais UNIQUEMENT à partir des ponts et des résumés
+  des articles fournis (il doit citer [pont n] ; une citation invalide fait rejeter la réponse).
 La clé est passée en argument ou lue dans l'environnement ; elle n'est jamais écrite ni journalisée.
 """
 import json
@@ -24,25 +24,50 @@ def _facts(bridges: list[dict]) -> list[str]:
     return out
 
 
-def template_summary(domain_a: str, domain_b: str, bridges: list[dict]) -> str:
+def _excerpts(bridges: list[dict], abstracts: dict[str, str]) -> list[str]:
+    """Extraits (résumés) des articles de chaque pont : la seule matière dont le LLM dispose sur le fond."""
+    out = []
+    for i, b in enumerate(bridges[:MAX_BRIDGES], 1):
+        for n in b["chain"]:
+            if n["kind"] == "Work" and abstracts.get(n["id"]):
+                out.append(f"[pont {i}] « {n['name']} » : {abstracts[n['id']]}")
+    return out
+
+
+def _first(text: str, limit: int = 260) -> str:
+    sent = re.split(r"(?<=[.!?])\s+", text.strip())[0]
+    return sent if len(sent) <= limit else sent[:limit].rsplit(" ", 1)[0] + "…"
+
+
+def template_summary(question: str, domains: str, bridges: list[dict], abstracts: dict[str, str] | None = None) -> str:
+    """Sans LLM : pistes extraites telles quelles des résumés des articles des ponts (rien n'est reformulé)."""
     if not bridges:
-        return f"Aucun lien indirect trouvé entre « {domain_a} » et « {domain_b} » avec ces articles."
-    lines = [f"{len(bridges)} lien(s) indirect(s) entre « {domain_a} » et « {domain_b} ». "
-             "Ce sont des hypothèses de travail à vérifier dans les articles, pas des conclusions :"]
+        return f"Aucun lien indirect trouvé pour cette question avec ces articles."
+    abstracts = abstracts or {}
+    lines = [f"Pistes tirées des articles reliés à votre question. Ce sont des extraits de sources, "
+             "à vérifier, pas des conclusions :"]
     for i, b in enumerate(bridges[:3], 1):
         a, z, mids = b["chain"][0], b["chain"][-1], b["chain"][1:-1]
         via = ", ".join(f"{KIND_LABEL.get(n['kind'], n['kind'])} « {n['name']} »" for n in mids)
         lines.append(f"- [pont {i}] « {a['name']} » et « {z['name']} » sont reliés par {via} ({b['hops']} sauts).")
+        for n in (z, a):
+            if abstracts.get(n["id"]):
+                lines.append(f"    « {n['name']} » : {_first(abstracts[n['id']])}")
+                break
     return "\n".join(lines)
 
 
-def _prompt(domain_a, domain_b, bridges) -> tuple[str, str]:
-    system = ("Tu es un assistant de recherche. Tu reçois des chemins trouvés dans un graphe bibliographique "
-              "(articles, auteurs, institutions). Tu ne connais QUE les titres et les noms fournis : n'invente aucun "
-              "contenu, résultat, chiffre ou affirmation sur le fond des articles. Présente chaque lien comme une "
-              "hypothèse à vérifier, cite toujours [pont n], reste sous 180 mots, réponds en français.")
-    user = (f"Domaine A : {domain_a}\nDomaine B : {domain_b}\n\nPonts trouvés :\n" + "\n".join(_facts(bridges)) +
-            "\n\nRédige une courte synthèse : quels liens indirects relient ces deux domaines, et que vérifier ensuite.")
+def _prompt(question, domains, bridges, abstracts) -> tuple[str, str]:
+    system = ("Tu es un assistant de recherche. Tu réponds à la question de l'utilisateur en t'appuyant UNIQUEMENT sur "
+              "les extraits d'articles et les ponts fournis (chemins trouvés dans un graphe bibliographique). "
+              "N'ajoute aucune connaissance extérieure, aucun chiffre ni résultat absent des extraits. Chaque idée "
+              "doit citer le pont dont elle vient avec [pont n]. Si les extraits ne permettent pas de répondre à "
+              "un aspect, dis-le. Réponds en français, en 150 à 220 mots : une réponse directe, puis 2 à 4 pistes "
+              "concrètes, puis ce qu'il faut vérifier.")
+    ex = _excerpts(bridges, abstracts)
+    user = (f"Question : {question}\nDomaines explorés : {domains}\n\nPonts trouvés :\n" + "\n".join(_facts(bridges)) +
+            "\n\nExtraits des articles :\n" + ("\n".join(ex) if ex else "(aucun résumé disponible : réponds seulement avec les titres)") +
+            "\n\nRéponds à la question.")
     return system, user
 
 
@@ -55,25 +80,26 @@ def _post(url: str, headers: dict, body: dict) -> dict:
 def _llm(provider: str, key: str, system: str, user: str) -> str:
     if provider == "anthropic":
         r = _post("https://api.anthropic.com/v1/messages", {"x-api-key": key, "anthropic-version": "2023-06-01"},
-                  {"model": MODELS[provider], "max_tokens": 600, "system": system,
+                  {"model": MODELS[provider], "max_tokens": 900, "system": system,
                    "messages": [{"role": "user", "content": user}]})
         return "".join(c.get("text", "") for c in r["content"] if c.get("type") == "text")
     r = _post("https://api.openai.com/v1/chat/completions", {"authorization": f"Bearer {key}"},
-              {"model": MODELS[provider], "max_tokens": 600,
+              {"model": MODELS[provider], "max_tokens": 900,
                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
     return r["choices"][0]["message"]["content"]
 
 
-def synthesize(domain_a: str, domain_b: str, bridges: list[dict], provider: str | None = None,
-               api_key: str | None = None) -> dict:
+def synthesize(question: str, domains: str, bridges: list[dict], provider: str | None = None,
+               api_key: str | None = None, abstracts: dict[str, str] | None = None) -> dict:
     """-> {"text", "mode": "llm:<provider>" | "template", "note"?}. Retombe sur la synthèse déterministe si besoin."""
     provider = provider or os.getenv("LLM_PROVIDER", "anthropic")
     key = api_key or os.getenv("ANTHROPIC_API_KEY" if provider == "anthropic" else "OPENAI_API_KEY")
-    fallback = template_summary(domain_a, domain_b, bridges)
+    abstracts = abstracts or {}
+    fallback = template_summary(question, domains, bridges, abstracts)
     if not bridges or not key or provider not in MODELS:
         return {"text": fallback, "mode": "template"}
     try:
-        text = _llm(provider, key, *_prompt(domain_a, domain_b, bridges)).strip()
+        text = _llm(provider, key, *_prompt(question, domains, bridges, abstracts)).strip()
     except Exception as e:  # réseau, clé refusée, quota : jamais bloquant, jamais de détail de la clé
         return {"text": fallback, "mode": "template", "note": f"LLM indisponible ({type(e).__name__}), synthèse automatique utilisée."}
     cited = {int(n) for n in re.findall(r"\[pont (\d+)\]", text)}

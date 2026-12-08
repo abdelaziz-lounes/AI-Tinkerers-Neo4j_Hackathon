@@ -30,6 +30,7 @@ def fake_search(query, n=20, domain_id=None):
 def test_pipeline():
     inv.openalex.search = fake_search
     inv.openalex.fetch_domains = lambda ids: {"R1": D1, "R2": D1, "R3": D2, "R4": D2}
+    inv.openalex.fetch_abstracts = lambda ids: {i: f"Résumé fictif de {i}. Deuxième phrase." for i in ids}
     inv.openalex.fetch_titles = lambda ids: {i: {"title": f"Référence fictive {i}", "url": ""} for i in ids}
     os.environ.pop("ANTHROPIC_API_KEY", None); os.environ.pop("OPENAI_API_KEY", None)
     g = Graph(":memory:")

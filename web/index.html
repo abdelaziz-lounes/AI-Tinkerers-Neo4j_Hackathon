@@ -25,8 +25,8 @@
 </header>
 
 <div class="cfg" id="cfg" hidden>
-  <b>Synthèse par LLM (optionnel)</b>
-  <p>Sans clé, une synthèse automatique est générée à partir des chemins du graphe. La clé reste dans ce navigateur, le temps de la session, et n'est jamais enregistrée.</p>
+  <b>Réponse rédigée par un LLM (optionnel)</b>
+  <p>Sans clé, l'app affiche des extraits des articles trouvés. Avec une clé, un LLM répond à ta question à partir de ces articles. La clé reste dans ce navigateur, le temps de la session, et n'est jamais enregistrée.</p>
   <select id="prov"><option value="anthropic">Anthropic (Claude)</option><option value="openai">OpenAI</option></select>
   <input id="key" type="password" placeholder="Clé API" autocomplete="off">
   <button class="btn small" id="cfgClose" type="button">OK</button>
@@ -67,12 +67,12 @@
 
   <aside class="right">
     <nav class="tabs" role="tablist">
-      <button class="tab on" data-tab="syn" role="tab">Synthèse</button>
+      <button class="tab on" data-tab="syn" role="tab">Réponse</button>
       <button class="tab" data-tab="dos" role="tab">Dossier <span id="dosCount" class="count">0</span></button>
       <button class="tab" data-tab="ach" role="tab">Succès</button>
       <button class="tab" data-tab="his" role="tab">Mémoire</button>
     </nav>
-    <div class="pane on" id="p-syn"><p class="muted">La synthèse apparaît à la fin de l'enquête. Elle ne s'appuie que sur les ponts trouvés dans le graphe : ce sont des hypothèses à vérifier, pas des conclusions.</p></div>
+    <div class="pane on" id="p-syn"><p class="muted">La réponse apparaît à la fin de l'enquête. Elle ne s'appuie que sur les ponts trouvés dans le graphe et sur les résumés de leurs articles : ce sont des pistes à vérifier, pas des conclusions.</p></div>
     <div class="pane" id="p-dos"></div>
     <div class="pane" id="p-ach"></div>
     <div class="pane" id="p-his"></div>

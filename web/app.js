@@ -279,12 +279,12 @@ async function renderHist() {
 function renderSummary(ev) {
   const lines = ev.text.split("\n").filter((l) => l.trim()); let html = "", list = false;
   for (const l of lines) {
-    const t = esc(l).replace(/\[pont (\d+)\]/g, (m, n) => `<button class="pb" data-b="${n - 1}">pont ${n}</button>`);
+    const t = esc(l).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[pont (\d+)\]/g, (m, n) => `<button class="pb" data-b="${n - 1}">pont ${n}</button>`);
     if (/^\s*[-•]\s/.test(l)) { if (!list) { html += "<ul>"; list = true; } html += `<li>${t.replace(/^\s*[-•]\s/, "")}</li>`; }
     else { if (list) { html += "</ul>"; list = false; } html += `<p>${t}</p>`; }
   }
   if (list) html += "</ul>";
-  $("#p-syn").innerHTML = `<div class="syn">${html}</div><p class="mode">${ev.mode.startsWith("llm") ? "Rédigée par un LLM (" + ev.mode.slice(4) + ") à partir des seuls ponts trouvés." : "Synthèse automatique à partir des chemins du graphe (aucune clé utilisée)."}</p>` +
+  $("#p-syn").innerHTML = `<div class="syn">${html}</div><p class="mode">${ev.mode.startsWith("llm") ? "Réponse rédigée par un LLM (" + ev.mode.slice(4) + ") à partir des ponts et des résumés des articles." : "Extraits des articles des ponts, sans LLM (aucune clé utilisée). Ajoute une clé (⚙) pour une réponse rédigée."}</p>` +
     (ev.note ? `<p class="err">${esc(ev.note)}</p>` : "");
   document.querySelectorAll(".pb").forEach((b) => b.onclick = () => selectBridge(+b.dataset.b));
 }
