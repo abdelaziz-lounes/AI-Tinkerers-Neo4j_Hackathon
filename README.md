@@ -27,6 +27,7 @@ Une seule question en entrée, cinq agents qui coopèrent **à travers le graphe
 ## Relate au cœur du projet
 - **Graphe de connaissances** : `Work`, `Author`, `Institution`, `Topic`, `Domain` ; relations `AUTHORED`, `AFFILIATED_WITH`, `CITES`, `HAS_TOPIC`, `IN_DOMAIN`.
 - **Mémoire des agents dans le même graphe** : `Investigation`, `AgentTask` (`DEPENDS_ON` = coordination), `Insight` (`SUPPORTED_BY`, `CONNECTS`). La réponse est un nœud `Answer` relié aux ponts qu'elle cite : le panneau « Mémoire » rouvre une enquête complète depuis le graphe, sans rien relancer. (Les nouvelles enquêtes ne réutilisent pas encore automatiquement les anciennes.)
+- **Mode Relate : Directory** (stockage persistant sur disque, `data/bridgefinder.relate/`). Pourquoi : la mémoire des agents doit survivre aux redémarrages, pour qu'une enquête passée se rouvre depuis le graphe sans rien relancer. Le dossier est créé au premier lancement ; il n'est pas versionné (`*.relate` est dans `.gitignore`) et se reconstruit à partir des réponses OpenAlex committées dans `data/cache/`.
 - Relate est **embarqué** (`relate-db`, un dossier `data/bridgefinder.relate`), le même Cypher que Neo4j. Les connexions étant liées à leur thread, `bridgefinder/db.py` confie la connexion à un thread dédié ; les écritures sont groupées en une transaction.
 
 ## Interface
