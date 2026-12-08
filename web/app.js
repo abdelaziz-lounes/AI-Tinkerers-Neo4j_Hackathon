@@ -287,6 +287,14 @@ function renderSummary(ev) {
   if (list) html += "</ul>";
   $("#p-syn").innerHTML = `<div class="syn">${html}</div><p class="mode">${ev.mode.startsWith("llm") ? "Réponse rédigée par un LLM (" + ev.mode.slice(4) + ") à partir des ponts et des résumés des articles." : "Extraits des articles des ponts, sans LLM (aucune clé utilisée). Ajoute une clé (⚙) pour une réponse rédigée."}</p>` +
     (ev.note ? `<p class="err">${esc(ev.note)}</p>` : "");
+  const cited = [...new Set([...ev.text.matchAll(/\[pont (\d+)\]/g)].map((m) => +m[1]))].sort((a, b) => a - b).filter((n) => R && R.bridges[n - 1]);
+  if (cited.length) {
+    $("#p-syn").insertAdjacentHTML("beforeend", '<h4 class="srch">Sources des ponts cités</h4>' + cited.map((n) => {
+      const works = R.bridges[n - 1].chain.filter((x) => x.kind === "Work");
+      return `<div class="src"><button class="pb" data-b="${n - 1}">pont ${n}</button><ul>` + works.map((w) =>
+        `<li><a href="${esc(w.url || "https://openalex.org/" + w.id)}" target="_blank" rel="noopener">${esc(trunc(w.name, 110))}</a></li>`).join("") + "</ul></div>";
+    }).join(""));
+  }
   document.querySelectorAll(".pb").forEach((b) => b.onclick = () => selectBridge(+b.dataset.b));
 }
 

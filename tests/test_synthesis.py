@@ -20,10 +20,12 @@ def test_answer_grounded_on_abstracts():
     try:
         def fake(url, headers, body):
             seen["prompt"] = body["messages"][0]["content"]
+            seen["temp"], seen["system"] = body.get("temperature"), body["system"]
             return {"content": [{"type": "text", "text": "Réponse [pont 1]."}]}
         synthesis._post = fake
         r = synthesis.synthesize("Comment réutiliser la chaleur ?", "d", BR, provider="anthropic", api_key="k", abstracts=ab)
         assert r["mode"] == "llm:anthropic"
+        assert seen["temp"] == 0 and "AUCUN terme technique" in seen["system"]
         assert "Comment réutiliser la chaleur ?" in seen["prompt"] and "La chaleur fatale alimente" in seen["prompt"]
     finally:
         synthesis._post = orig

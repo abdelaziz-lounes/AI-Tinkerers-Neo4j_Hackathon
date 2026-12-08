@@ -59,11 +59,15 @@ def template_summary(question: str, domains: str, bridges: list[dict], abstracts
 
 def _prompt(question, domains, bridges, abstracts) -> tuple[str, str]:
     system = ("Tu es un assistant de recherche. Tu réponds à la question de l'utilisateur en t'appuyant UNIQUEMENT sur "
-              "les extraits d'articles et les ponts fournis (chemins trouvés dans un graphe bibliographique). "
-              "N'ajoute aucune connaissance extérieure, aucun chiffre ni résultat absent des extraits. Chaque idée "
-              "doit citer le pont dont elle vient avec [pont n]. Si les extraits ne permettent pas de répondre à "
-              "un aspect, dis-le. Réponds en français, en 150 à 220 mots : une réponse directe, puis 2 à 4 pistes "
-              "concrètes, puis ce qu'il faut vérifier.")
+              "les titres et extraits d'articles fournis (ponts trouvés dans un graphe bibliographique). "
+              "RÈGLES STRICTES : (1) n'emploie AUCUN terme technique (technologie, procédé, méthode, équipement) qui "
+              "n'apparaît pas tel quel dans les titres ou extraits ; en cas de doute, reste général ; "
+              "(2) n'ajoute ni chiffre, ni mécanisme, ni détail absent des extraits ; "
+              "(3) mets entre guillemets les expressions reprises des sources ; "
+              "(4) chaque phrase d'idée se termine par le pont dont elle vient, au format [pont n] ; "
+              "(5) si les extraits ne permettent pas de répondre à un aspect, dis-le explicitement. "
+              "Réponds en français, en 120 à 200 mots : une réponse directe en une ou deux phrases, puis 2 à 4 pistes "
+              "(une phrase chacune), puis ce qu'il faut vérifier.")
     ex = _excerpts(bridges, abstracts)
     user = (f"Question : {question}\nDomaines explorés : {domains}\n\nPonts trouvés :\n" + "\n".join(_facts(bridges)) +
             "\n\nExtraits des articles :\n" + ("\n".join(ex) if ex else "(aucun résumé disponible : réponds seulement avec les titres)") +
@@ -80,11 +84,11 @@ def _post(url: str, headers: dict, body: dict) -> dict:
 def _llm(provider: str, key: str, system: str, user: str) -> str:
     if provider == "anthropic":
         r = _post("https://api.anthropic.com/v1/messages", {"x-api-key": key, "anthropic-version": "2023-06-01"},
-                  {"model": MODELS[provider], "max_tokens": 900, "system": system,
+                  {"model": MODELS[provider], "max_tokens": 900, "temperature": 0, "system": system,
                    "messages": [{"role": "user", "content": user}]})
         return "".join(c.get("text", "") for c in r["content"] if c.get("type") == "text")
     r = _post("https://api.openai.com/v1/chat/completions", {"authorization": f"Bearer {key}"},
-              {"model": MODELS[provider], "max_tokens": 900,
+              {"model": MODELS[provider], "max_tokens": 900, "temperature": 0,
                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
     return r["choices"][0]["message"]["content"]
 

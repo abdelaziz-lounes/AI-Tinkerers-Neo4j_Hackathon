@@ -94,3 +94,6 @@ h2{margin:0 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
 .toast.gold{background:var(--lime);color:#0d0d0d}
 @media(max-width:1100px){.layout{grid-template-columns:290px 1fr}.right{display:none}.player .pinfo{display:none}}
 @media(max-width:760px){body{overflow:auto}.layout{display:flex;flex-direction:column}.stage{height:60vh;flex:none}.top{flex-wrap:wrap}}
+
+.srch{margin:16px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.src{margin:8px 0}.src ul{padding-left:18px;margin:4px 0 0}.src li{font-size:12.5px;line-height:1.5}.src a{color:inherit;text-decoration:underline}
