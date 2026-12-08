@@ -4,6 +4,7 @@ from . import openalex
 from .db import Graph
 from .load import load
 from .bridges import find_bridges, describe
+from .synthesis import synthesize
 
 
 def main():
@@ -20,6 +21,8 @@ def main():
         print(f"  {label}: {g.run(f'MATCH (n:{k}) RETURN count(n) AS n')[0]['n']}")
     bridges = find_bridges(g, resolve_titles=openalex.fetch_titles)
     print(f"\n{len(bridges)} pont(s) trouvé(s)\n")
+    syn = synthesize(a.domain_a, a.domain_b, bridges)
+    print(f"--- Synthèse ({syn['mode']}) ---\n{syn['text']}\n{syn.get('note', '')}\n--- Ponts ---\n")
     g.close()
     for b in bridges:
         print(("OK " if b["verified"] else "?? "), f"{b['hops']} sauts :", describe(b), "\n")

@@ -1,4 +1,8 @@
 """Test sans réseau ni clé : données synthétiques (FICTIVES), vérifie le pont via co-auteur et référence partagée."""
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from bridgefinder.db import Graph
 from bridgefinder.load import load
 from bridgefinder.bridges import find_bridges

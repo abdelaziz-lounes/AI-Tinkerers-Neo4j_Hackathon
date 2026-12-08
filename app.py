@@ -5,6 +5,7 @@ from bridgefinder import openalex
 from bridgefinder.bridges import KIND_LABEL, find_bridges
 from bridgefinder.db import Graph
 from bridgefinder.load import load
+from bridgefinder.synthesis import synthesize
 
 st.set_page_config(page_title="BridgeFinder", page_icon="🌉", layout="wide")
 st.title("🌉 BridgeFinder")
@@ -23,6 +24,10 @@ with st.sidebar:
     domain_b = st.text_input("Domaine B", db_)
     n = st.slider("Articles par domaine", 10, 50, 25, 5)
     refresh = st.checkbox("Ignorer le cache OpenAlex", value=False)
+    st.subheader("Synthèse (optionnel)")
+    provider = st.selectbox("Fournisseur LLM", ["anthropic", "openai"])
+    api_key = st.text_input("Clé API", type="password", help="Optionnelle. Gardée uniquement le temps de la session, jamais enregistrée. "
+                            "Sans clé, une synthèse automatique est générée à partir des chemins du graphe.")
     go = st.button("Chercher des ponts", type="primary", disabled=not (domain_a and domain_b))
     st.caption("Sans clé API. Le premier appel interroge OpenAlex (budget gratuit partagé), "
                "puis les réponses sont mises en cache.")
@@ -66,6 +71,14 @@ if go:
     c1.metric("Articles A", len(wa)); c2.metric("Articles B", len(wb))
     c3.metric("Auteurs", counts["Author"]); c4.metric("Institutions", counts["Institution"]); c5.metric("Ponts", len(bridges))
 
+    if bridges:
+        syn = synthesize(domain_a, domain_b, bridges, provider=provider, api_key=api_key or None)
+        st.subheader("Synthèse")
+        st.markdown(syn["text"])
+        st.caption("Rédigée par un LLM à partir des seuls ponts ci-dessous (titres uniquement)." if syn["mode"].startswith("llm")
+                   else "Synthèse automatique à partir des chemins du graphe (aucune clé utilisée).")
+        if syn.get("note"):
+            st.warning(syn["note"])
     if not bridges:
         st.info("Aucun pont indirect trouvé entre ces deux domaines avec ces articles. "
                 "Essaie plus d'articles ou des domaines moins éloignés.")
