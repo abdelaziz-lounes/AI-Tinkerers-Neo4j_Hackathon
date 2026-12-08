@@ -2,7 +2,7 @@
 
 **Pose une question de recherche : des agents explorent la littérature scientifique, bâtissent un graphe [Relate](https://relatedb.ai) et font apparaître les chemins cachés vers d'autres domaines.** Chaque pont est un chemin vérifiable dans le graphe, avec ses sources.
 
-Projet de l'équipe GenIA pour *AI Tinkerers × Neo4j — Context, Connected* (thème : Graph-Powered AI Agents). Concept d'origine : [CONCEPT.md](CONCEPT.md).
+Projet de l'équipe GenIA pour *AI Tinkerers × Neo4j — Context, Connected* (thème : Graph-Powered AI Agents). Concept d'origine : [CONCEPT.md](CONCEPT.md). Explication détaillée : [docs/EXPLICATION.md](docs/EXPLICATION.md).
 
 ## Lancer (une commande, aucun serveur de base de données, aucune clé obligatoire)
 ```bash
@@ -22,18 +22,18 @@ Une seule question en entrée, cinq agents qui coopèrent **à travers le graphe
 | Chercheur | Récupère des articles dans chaque domaine voisin et les charge dans Relate | oui |
 | Analyste du graphe | Cypher `shortestPath` : liens indirects (référence partagée, co-auteur, institution commune), liens directs exclus | oui |
 | Critique | Règles : chemin complet, tous les maillons nommés (≠ validation scientifique) | oui |
-| Synthèse | Texte automatique, ou LLM (Claude/OpenAI) ancré sur les seuls ponts trouvés | LLM optionnel |
+| Réponse | Répond à la question à partir des résumés des articles des ponts : extraits sans clé, ou rédaction par un LLM (Claude/OpenAI) avec une clé | LLM optionnel |
 
 ## Relate au cœur du projet
 - **Graphe de connaissances** : `Work`, `Author`, `Institution`, `Topic`, `Domain` ; relations `AUTHORED`, `AFFILIATED_WITH`, `CITES`, `HAS_TOPIC`, `IN_DOMAIN`.
-- **Mémoire des agents dans le même graphe** : `Investigation`, `AgentTask` (`DEPENDS_ON` = coordination), `Insight` (`SUPPORTED_BY`, `CONNECTS`). Le panneau « Mémoire » relit les enquêtes passées ; les nouvelles enquêtes s'appuient sur tout ce qui est déjà dans le graphe.
+- **Mémoire des agents dans le même graphe** : `Investigation`, `AgentTask` (`DEPENDS_ON` = coordination), `Insight` (`SUPPORTED_BY`, `CONNECTS`). La réponse est un nœud `Answer` relié aux ponts qu'elle cite : le panneau « Mémoire » rouvre une enquête complète depuis le graphe, sans rien relancer. (Les nouvelles enquêtes ne réutilisent pas encore automatiquement les anciennes.)
 - Relate est **embarqué** (`relate-db`, un dossier `data/bridgefinder.relate`), le même Cypher que Neo4j. Les connexions étant liées à leur thread, `bridgefinder/db.py` confie la connexion à un thread dédié ; les écritures sont groupées en une transaction.
 
 ## Interface
 Graphe interactif (glisser, zoomer), agents en direct, vue d'ensemble ou pont par pont, inspecteur de nœud, dossier de sources, et une gamification légère (XP, niveaux, succès, quêtes — stockés dans le navigateur uniquement).
 
 ## Clé LLM (optionnelle, pour les juges)
-Sans clé : synthèse automatique. Avec clé : icône ⚙ de l'interface (Anthropic `claude-sonnet-5-5` ou OpenAI `gpt-4o-mini`) ; la clé reste en mémoire du navigateur, n'est ni stockée ni journalisée. Le LLM ne reçoit que les titres des ponts et doit citer `[pont n]` (sinon retour à la synthèse automatique). **Ce chemin LLM est testé avec des appels simulés, pas encore avec une vraie clé.**
+Sans clé : extraits des articles des ponts. Avec clé : icône ⚙ de l'interface (Anthropic `claude-sonnet-5-5` ou OpenAI `gpt-4o-mini`) ; la clé reste en mémoire du navigateur, n'est ni stockée ni journalisée. Le LLM reçoit la question, les ponts et les résumés de leurs articles, avec une consigne stricte (aucun terme absent des sources, température 0) ; il doit citer `[pont n]` (sinon retour aux extraits) et les articles des ponts cités sont affichés sous la réponse. Testé avec appels simulés et avec une vraie clé OpenAI. Le contrôle automatique ne vérifie que les numéros de pont : un détail absent des sources reste possible, d'où l'affichage des sources.
 
 ## Tests (sans réseau ni clé)
 ```bash
@@ -42,7 +42,7 @@ python tests/test_pipeline.py && python tests/test_synthesis.py
 
 ## Limites connues
 - Le planificateur sans LLM choisit les domaines par les références citées : il peut proposer des domaines proches ; les ponts sont des **hypothèses de lecture**, pas des conclusions.
-- Données = métadonnées OpenAlex (titres, auteurs, citations) ; le contenu des articles n'est pas lu.
+- Données = métadonnées OpenAlex (titres, auteurs, citations) et résumés des articles des ponts ; les articles complets ne sont pas lus.
 - Les agents sont un enchaînement simple (pas LangGraph) ; pas de recherche vectorielle.
 - Interface testée dans Chrome (fenêtre ~1440 px) ; mise en page mobile non vérifiée.
 
