@@ -1,0 +1,9 @@
+[SYNTHETIQUE] Tribune fictive - test pipeline
+https://example.invalid/synthetique-01
+2026-01-01
+tribune
+Texte fictif pour tester le pipeline, à remplacer par le corpus réel de Lorenzo.
+Jeanne Martin, chercheuse à l'Institut Alpha, affirme que la régulation stricte de l'IA protège les citoyens.
+L'Institut Alpha est financé par la Fondation Beta.
+Paul Durand, directeur de Gamma Corp, soutient au contraire que cette régulation freine l'innovation européenne.
+La Fondation Beta est aussi actionnaire de Gamma Corp.
