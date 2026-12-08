@@ -115,6 +115,9 @@ def _save_insight(graph: Graph, inv: str, b: dict, domain_ids: dict[str, str]):
     for n in b["chain"]:
         if n["kind"] == "Work":
             graph.run("MATCH (s:Insight {id:$s}), (w:Work {id:$w}) MERGE (s)-[:SUPPORTED_BY]->(w)", s=iid, w=n["id"])
+            if n["name"] != n["id"]:  # titre résolu après coup : on le garde dans le graphe pour la relecture
+                graph.run("MATCH (w:Work {id:$w}) WHERE w.title IS NULL OR w.title = $w SET w.title=$t, w.url=$u",
+                          w=n["id"], t=n["name"], u=n.get("url"))
     if b["domain"] in domain_ids:
         graph.run("MATCH (s:Insight {id:$s}), (d:Domain {id:$d}) MERGE (s)-[:CONNECTS]->(d)", s=iid, d=domain_ids[b["domain"]])
 

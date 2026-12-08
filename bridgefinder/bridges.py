@@ -48,6 +48,7 @@ def find_bridges(graph: Graph, inv_id: str, resolve_titles=None) -> list[dict]:
             for n in b["chain"]:
                 if n["id"] in info:
                     n["name"] = info[n["id"]]["title"]
+                    n["url"] = info[n["id"]]["url"]
     for b in bridges:
         b["verified"] = verify(b["chain"])
         b["xp"] = xp_for(b["hops"], b["verified"])
