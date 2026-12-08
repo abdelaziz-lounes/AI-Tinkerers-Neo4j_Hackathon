@@ -58,7 +58,7 @@ class GraphView {
     let o = this.map.get(n.id);
     if (!o) {
       const a = Math.random() * 6.28;
-      o = { ...n, x: Math.cos(a) * 60, y: Math.sin(a) * 60, vx: 0, vy: 0, deg: 0, born: performance.now() + delay };
+      o = { ...n, x: Math.cos(a) * (60 + this.nodes.length * 2), y: Math.sin(a) * (60 + this.nodes.length * 2), vx: 0, vy: 0, deg: 0, born: performance.now() + delay };
       this.map.set(n.id, o); this.nodes.push(o);
     } else { if (n.role === "subject" || !o.role) o.role = n.role; if (n.ring && (!o.ring || n.role === "subject")) o.ring = n.ring; }
     return o;
@@ -77,7 +77,7 @@ class GraphView {
     const N = this.nodes;
     for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {
       const a = N[i], b = N[j]; let dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy + 0.01, d = Math.sqrt(d2);
-      const f = (5200 / d2) * this.alpha; dx /= d; dy /= d; a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f;
+      const f = (5200 / Math.max(d2, 400)) * this.alpha;  /* plafonné : des nœuds quasi superposés (relecture de la mémoire) ne s'éjectent plus */ dx /= d; dy /= d; a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f;
     }
     for (const e of this.edges) {
       const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, d = Math.sqrt(dx * dx + dy * dy) + 0.01, f = (d - 120) * 0.03 * this.alpha;
@@ -86,7 +86,7 @@ class GraphView {
     for (const o of N) {
       o.vx -= o.x * 0.004 * this.alpha; o.vy -= o.y * 0.004 * this.alpha;
       if (o === this.drag?.node) { o.vx = o.vy = 0; continue; }
-      o.vx *= 0.82; o.vy *= 0.82; o.x += o.vx; o.y += o.vy;
+      o.vx = Math.max(-40, Math.min(40, o.vx * 0.82)); o.vy = Math.max(-40, Math.min(40, o.vy * 0.82)); o.x += o.vx; o.y += o.vy;
     }
     this.alpha *= 0.985;
   }
