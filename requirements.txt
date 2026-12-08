@@ -1,2 +1,1 @@
 relate-db>=1.6
-streamlit>=1.38
