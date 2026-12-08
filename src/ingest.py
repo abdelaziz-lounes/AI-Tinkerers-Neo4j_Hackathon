@@ -1,13 +1,13 @@
-"""Ingestion idempotente (MERGE) du corpus dans Neo4j.
+"""Ingestion idempotente (MERGE) du corpus dans le graphe Relate.
 Usage : python -m src.ingest data/corpus
 Chaque fichier .txt : 1re ligne = titre, 2e = url, 3e = date, 4e = reliability_type, puis le texte.
 """
 import sys, pathlib
-from .db import get_driver, init_schema
+from .db import get_graph
 from .extract import extract, chunk
 from .schema import Extraction
 
-def write(tx, ex: Extraction, src: dict):
+def write(tx, ex: Extraction, src: dict):  # tx = Graph
     tx.run("MERGE (s:Source {title:$title}) SET s.url=$url, s.date=$date, s.reliability_type=$rel", **src)
     for a in ex.actors:
         tx.run("MERGE (n:Actor {name:$n}) SET n.role=coalesce(nullif($r,''),n.role)", n=a.name, r=a.role)
@@ -32,16 +32,15 @@ def write(tx, ex: Extraction, src: dict):
                a=f"{src['title']}::{r.claim_id_a}", b=f"{src['title']}::{r.claim_id_b}")
 
 def main(folder: str):
-    driver = get_driver(); init_schema(driver)
+    graph = get_graph()
     for f in sorted(pathlib.Path(folder).glob("*.txt")):
         title, url, date, rel, *body = f.read_text().splitlines()
         src = dict(title=title, url=url, date=date, rel=rel)
         for i, part in enumerate(chunk("\n".join(body))):
             ex = extract(part)
-            with driver.session() as s:
-                s.execute_write(write, ex, src)
+            write(graph, ex, src)
             print(f"{f.name} chunk {i}: {len(ex.claims)} claims, {len(ex.actors)} actors")
-    driver.close()
+    graph.close()
 
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "data/corpus")

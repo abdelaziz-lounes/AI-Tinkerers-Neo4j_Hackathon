@@ -23,9 +23,8 @@ ORDER BY side
 # Chemin multi-hop (jusqu'à 4) entre deux entités.
 PATH_BETWEEN = """
 MATCH p = shortestPath((x {name:$a})-[*..4]-(y {name:$b}))
-RETURN p
+RETURN [n IN nodes(p) | n.name] AS chain
 """
 
-def run(driver, query, **params):
-    with driver.session() as s:
-        return [r.data() for r in s.run(query, **params)]
+def run(graph, query, **params):
+    return graph.run(query, **params)
