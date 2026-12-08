@@ -1,0 +1,12 @@
+relate-db>=1.6.0
+httpx>=0.27
+pydantic>=2.6
+networkx>=3.2
+pyvis>=0.3.2
+streamlit>=1.40
+python-dotenv>=1.0
+pytest>=8
+pytest-httpx>=0.30
+# Optional LLM providers (BridgeFinder runs with a labelled deterministic fallback without them):
+# anthropic
+# openai

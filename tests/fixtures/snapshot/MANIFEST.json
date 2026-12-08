@@ -1,0 +1,91 @@
+{
+  "recorded_at": "2026-12-08T16:49:25+00:00",
+  "questions": [
+    "Investigate how knowledge graphs can improve persistent memory in AI agents. Find relevant academic research and open-source implementations, then explain the connections.",
+    "How are temporal knowledge graphs used for long-term memory in LLM agents?"
+  ],
+  "limits": {
+    "max_papers": 6,
+    "max_repos": 5,
+    "max_readmes": 4,
+    "max_reference_lookups": 4
+  },
+  "responses": {
+    "openalex": 8,
+    "github": 25
+  },
+  "trimmed": true,
+  "relate_db": "1.6.0",
+  "warnings_during_recording": [],
+  "replay_matches_live": true,
+  "results": [
+    {
+      "papers": [
+        "W4387636003",
+        "W4390692489",
+        "W4395686609",
+        "W4399912954",
+        "W4402670856",
+        "W4406840428",
+        "W4414360988",
+        "W4414817208",
+        "W4414857681",
+        "W7120460935",
+        "W7154326232",
+        "W7167615040"
+      ],
+      "repos": [
+        679343504,
+        908539519,
+        1129311820,
+        1151221822,
+        1230280405,
+        1317726379
+      ],
+      "explicit_links": 2,
+      "topic_bridges": 20,
+      "citation_lineage_paths": 1,
+      "multi_hop_paths": 3,
+      "citations": 15,
+      "findings": 6
+    },
+    {
+      "papers": [
+        "W1529533208",
+        "W2101105183",
+        "W2154652894",
+        "W2897249806",
+        "W2908137584",
+        "W3003265726",
+        "W3010336026",
+        "W3186804217",
+        "W4387636003",
+        "W4391116828",
+        "W4395686609",
+        "W4402684150",
+        "W4406840428",
+        "W4407759090",
+        "W7169837778",
+        "W7214345405"
+      ],
+      "repos": [
+        163790723,
+        180100315,
+        385274851,
+        898299484,
+        924725391,
+        1019762255,
+        1129583447,
+        1189782062,
+        1317726379
+      ],
+      "explicit_links": 5,
+      "topic_bridges": 20,
+      "citation_lineage_paths": 2,
+      "multi_hop_paths": 8,
+      "citations": 39,
+      "findings": 8
+    }
+  ],
+  "note": "Real OpenAlex and GitHub REST responses recorded by BridgeFinder, trimmed to the fields BridgeFinder reads. Replay with BRIDGEFINDER_OFFLINE=1 (and BRIDGEFINDER_SNAPSHOT_DIR pointing here)."
+}

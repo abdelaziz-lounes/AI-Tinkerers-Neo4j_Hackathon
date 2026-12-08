@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.env
+build/
+dist/
+
+# Relate stores and caches are local runtime state
+data/*.rl
+data/*.rl.*
+data/cache/
+data/benchmark/
+data/*.json
+!data/.gitkeep
+
+.streamlit/secrets.toml
+
+# local tool state
+.rtk/

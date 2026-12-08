@@ -1,463 +1,181 @@
-
 # BridgeFinder
 
-### Discover the connections others miss.
+**Discover the connections others miss.**
 
-BridgeFinder is a graph-powered, multi-agent research assistant that discovers meaningful connections across scientific disciplines.
+BridgeFinder is a graph-powered investigation agent that connects academic research with the
+open-source code that builds on it. You type your own question; BridgeFinder turns it into research
+directions and searches, retrieves papers (OpenAlex) and repositories (GitHub), writes them into a
+persistent **Neo4j Relate** knowledge graph with provenance, traverses that graph for explicit
+references, citation lineages and multi-hop paths, and answers with citations to the evidence.
 
-Traditional research tools retrieve documents related to a question. BridgeFinder goes further: it connects publications, concepts, authors, and research areas to uncover relationships that may be overlooked by conventional search.
+Every question is kept in your history with its sources and answer. You can reopen it, search it or
+ask it again, and each new question starts from what the earlier ones found: known papers and
+repositories are reused, and connections found before are re-confirmed instead of duplicated.
 
-**Our idea:** Move from document retrieval to interdisciplinary knowledge discovery using multi-agent AI and Relate by Neo4j.
+The original concept is in [docs/BRIDGEFINDER_CONCEPT.md](docs/BRIDGEFINDER_CONCEPT.md).
 
----
+Built for AI Tinkerers × Neo4j 2026.
 
-## 1. The Problem
+## The Research-to-Reality bridge
 
-Complex challenges rarely belong to a single discipline.
+The question BridgeFinder is built to answer is: *which code is actually connected to this
+research, and how do we know?* It keeps three kinds of connection strictly apart:
 
-Researchers, founders, and innovation teams struggle to connect fragmented knowledge, identify meaningful relationships across scientific fields, and distinguish valuable research opportunities from superficial similarities.
+| Connection | How it is established | Stored as |
+|---|---|---|
+| **Explicit reference** | A README literally contains a paper's arXiv id or DOI, or a paper record links a GitHub URL | `MENTIONS_PAPER` / `REFERENCES_REPOSITORY`, backed by an `Evidence` node holding the excerpt |
+| **Documented chain** | Every hop is a sourced fact (citations, explicit references, authorship), e.g. *paper → cites → paper ← README of repo* | Traversal result + `Discovery` |
+| **Thematic overlap** | Paper and repository share normalized topics | `Discovery` with confidence < 1, never a factual edge |
 
-Traditional RAG systems are effective at retrieving semantically similar documents, but they may miss indirect relationships between research areas.
+A shared topic is never presented as proof that a repository implements a paper.
 
-BridgeFinder addresses this limitation by making the knowledge graph an active component of the research and reasoning process.
+## Asking questions and history memory
 
-## 2. Application Scenarios
+- **Your own questions.** The question box starts empty. Any research question works, including
+  ones that span disciplines, such as *Can AI data centers contribute to the decarbonization of urban
+  heating?* Examples fill the box with one click.
+- **Research directions.** A rule-based planner finds the question's topics in a curated vocabulary
+  and keeps its key terms, acronyms included. When an LLM is configured, it also splits the question
+  into research directions and writes the searches. Its output is cleaned and bounded, and it falls
+  back to the rule-based plan if it fails. The plan used is shown with every answer.
+- **History.** Next to the question box, every past question shows what it found, when, and what it
+  built on. *Open* shows its stored answer, with connections recomputed against today's graph; *Ask
+  again* runs it again, starting from memory.
+- **Memory.** Before fetching anything, BridgeFinder asks the graph what it already knows about the
+  question's topics. Each answer shows how many earlier questions it built on, which papers and
+  repositories it reused, and which discoveries it re-confirmed.
 
-BridgeFinder supports three application scenarios. The first is the primary scenario for our four-hour hackathon MVP.
+## Quick start
 
-### Scenario 1 — Interdisciplinary Discovery
+Requirements: Python 3.11+. No API keys are required.
 
-**Primary hackathon demonstration**
-
-**User:** Researchers, students, founders, and innovation teams.
-
-**Question:**
-
-> Can AI data centers contribute to the decarbonization of urban heating?
-
-This question involves several disciplines:
-
-- Data center cooling and energy consumption
-- Waste heat recovery
-- Heat pumps and thermal storage
-- District heating and urban energy systems
-
-**Application workflow:**
-
-1. The user submits the research question.
-2. The Planner Agent decomposes it into research directions.
-3. The Research Agent retrieves scientific publications from OpenAlex.
-4. BridgeFinder builds a knowledge graph using Relate.
-5. The Graph Analyst explores relationships between research topics and publications.
-6. The system identifies promising interdisciplinary connections.
-7. The Critic checks the supporting evidence.
-8. The Synthesis Agent generates findings with source references and graph paths.
-
-**Expected output:**
-
-- Interdisciplinary insights.
-- Connected scientific publications.
-- Visual knowledge graph showing discovered relationships.
-- Evidence supporting each proposed connection.
-- New research questions and opportunities.
-
-**Example candidate connection:**
-
-`Data Center Waste Heat → Heat Pump Technology → District Heating Networks → Urban Energy Systems`
-
-This is a research direction to investigate, not an assumed scientific conclusion.
-
-### Scenario 2 — Research Gap and Opportunity Discovery
-
-**Question:**
-
-> What research opportunities exist at the intersection of robotics and sustainable agriculture?
-
-BridgeFinder investigates publications across robotics, precision agriculture, computer vision, and sustainability.
-
-The Graph Analyst explores how these research areas connect and identifies potentially underexplored intersections.
-
-**Expected output:**
-
-- Connected research areas.
-- Potential research opportunities.
-- Supporting publications.
-- Hypotheses for further investigation.
-
-A weak graph connection is not proof of a scientific research gap. Findings must be presented as opportunities requiring further literature review.
-
-### Scenario 3 — Research Evolution and Knowledge Exploration
-
-**Question:**
-
-> How has reinforcement learning influenced research in robotics and autonomous systems?
-
-BridgeFinder explores publication, citation, author, and topic relationships to illustrate how ideas evolve and spread across disciplines.
-
-**Expected output:**
-
-- Research trajectories.
-- Related scientific publications.
-- Influential topics and authors.
-- Connections between research disciplines.
-- Visual knowledge paths.
-
----
-
-## 3. Main Solution Architecture
-
-The main demonstration focuses on Scenario 1.
-
-```mermaid
-flowchart TD
-    U["User Research Question"] --> P["Planner Agent"]
-    P --> R["Research Agent"]
-    R --> OA["OpenAlex API"]
-    OA --> N["Normalize and Deduplicate"]
-    N --> G["Relate Knowledge Graph"]
-    G --> H["Hybrid Retrieval"]
-    H --> A["Graph Analyst Agent"]
-    A --> B["Multi-hop Connection Discovery"]
-    B --> C["Candidate Bridge Ranking"]
-    C --> V["Critic / Evidence Agent"]
-    V --> S["Synthesis Agent"]
-    S --> O["Insights + Sources + Graph Visualization"]
+```powershell
+python -m pip install -e ".[dev]"
 ```
 
-### Multi-Agent Workflow
+For LLM synthesis, add the provider's extra: `".[dev,anthropic]"` or `".[dev,openai]"`.
 
-| Component | Responsibility |
+Offline demo (replays recorded real API responses, no network):
+
+```powershell
+python scripts/seed_demo.py --offline --db data/demo.rl
+```
+
+```powershell
+$env:BRIDGEFINDER_OFFLINE = "1"; $env:BRIDGEFINDER_DB_PATH = "data/demo.rl"; streamlit run app.py
+```
+
+Live mode (queries OpenAlex and GitHub; responses are cached in `data/cache`):
+
+```powershell
+streamlit run app.py
+```
+
+Command line:
+
+```powershell
+python -m bridgefinder "How are temporal knowledge graphs used for long-term memory in LLM agents?"
+```
+
+Relate stores have exactly one owning process. Run one app (or script) per store at a time;
+`scripts/verify_graph.py` and `scripts/seed_demo.py` tell you if the store is locked.
+
+## Configuration
+
+Copy `.env.example` to `.env`. Everything is optional:
+
+| Variable | Effect |
 |---|---|
-| Planner Agent | Decomposes the research question into topics, disciplines, and subquestions. |
-| Research Agent | Generates search queries and retrieves scholarly publications from OpenAlex. |
-| Graph Builder | Normalizes records and creates graph nodes and relationships in Relate. |
-| Graph Analyst | Performs graph traversal and identifies candidate interdisciplinary paths. |
-| Critic / Evidence Agent | Checks that proposed connections are supported by retrieved publications. |
-| Synthesis Agent | Explains findings and presents evidence, graph paths, and research opportunities. |
+| `ANTHROPIC_API_KEY` | Enables LLM synthesis with Claude (`BRIDGEFINDER_ANTHROPIC_MODEL`, default `claude-opus-5-5`; needs the `anthropic` extra) |
+| `OPENAI_API_KEY` + `BRIDGEFINDER_OPENAI_MODEL` | Enables LLM synthesis with OpenAI (needs the `openai` extra) |
+| `BRIDGEFINDER_LLM_PROVIDER` | `auto` (default), `anthropic`, `openai`, `none` |
+| `BRIDGEFINDER_LLM_PLANNING` | `1` (default): in live mode the LLM also proposes research directions and searches. `0` keeps planning rule-based |
+| `GITHUB_TOKEN` | Raises GitHub limits from 10 searches/min and 60 requests/hour |
+| `OPENALEX_API_KEY` / `OPENALEX_EMAIL` | Your own OpenAlex budget instead of the shared per-IP one. Neither is ever written to the cache or to recorded snapshots |
+| `BRIDGEFINDER_DB_PATH` | Graph store (default `data/bridgefinder.rl`) |
+| `BRIDGEFINDER_OFFLINE` | `1` replays `demo_snapshot/` (only the recorded questions; planning stays rule-based) |
+| `BRIDGEFINDER_MAX_PAPERS` / `_MAX_REPOS` / `_MAX_READMES` / `_MAX_REFERENCE_LOOKUPS` | Retrieval bounds (12 / 12 / 10 / 10) |
 
-**LangGraph** orchestrates the workflow, manages shared state, and controls execution order and conditional routing.
+Without an LLM key, answers are assembled deterministically from graph evidence, and the UI
+labels them that way. With a key, the model writes findings from the same evidence pack, and the
+output is validated: unknown citations are removed, uncited findings are dropped, and a finding
+is downgraded to *graph inference* unless it cites direct evidence. If the model fails, the
+deterministic answer is used and labelled as a fallback. The sidebar shows which synthesis is active and, when a
+configured provider cannot be used (missing model or package), why.
 
-Deterministic operations such as API requests, record normalization, graph writes, and path retrieval should use Python functions rather than unnecessary autonomous agents.
+## Measured results
 
----
+From `scripts/benchmark.py`, an offline replay of the two demo questions with identical source data for both arms. All numbers are measured; see [docs/EVALUATION.md](docs/EVALUATION.md) for the method and per-question tables.
 
-## 4. Relate by Neo4j — Core Graph Database
+| Totals over 2 questions | Baseline (direct retrieval, 1-hop) | BridgeFinder |
+|---|---:|---:|
+| Explicit research-code links | 0 | 18 |
+| Citation-lineage chains | 0 | 21 |
+| Entities reused from memory | 0 | 7 |
+| Source requests | 28 | 52 |
+| Wall time, offline replay (s) | 0.95 | 2.39 |
 
-**Relate is the primary graph database for BridgeFinder.**
+BridgeFinder costs more requests and time per question. In return it surfaces documented
+connections that direct retrieval misses, and it reuses what earlier investigations found.
 
-Relate is an embedded Cypher graph database that runs directly inside the Python application. It avoids deploying a separate graph database server and supports persistent storage in a single `.rl` file or a directory.
+## Tests
 
-For this hackathon, we use Relate instead of deploying Neo4j Aura or a separate Neo4j server.
-
-### Why Relate?
-
-- Embedded graph database: no separate database server to deploy.
-- Native Python integration through `relate-db`.
-- Cypher queries for graph creation and traversal.
-- Persistent graph storage in a `.rl` file.
-- Vector search and full-text search capabilities.
-- Lightweight setup suited to rapid prototyping and local agent workflows.
-
-### How BridgeFinder Uses Relate
-
-Relate acts as the shared knowledge layer for the research workflow:
-
-1. Store retrieved scientific publications as graph nodes.
-2. Connect publications to authors, institutions, topics, and citations.
-3. Store investigation context and candidate insights.
-4. Execute Cypher queries to explore multi-hop relationships.
-5. Use vector and full-text retrieval to find relevant publications.
-6. Return graph paths and supporting records to the agents.
-
-### Python Installation
-
-```bash
-pip install relate-db
+```powershell
+python -m pytest
 ```
 
-### Basic Python Example
+132 tests (unit + integration) run offline against real recorded API responses
+(`tests/fixtures/snapshot`) and temporary Relate stores, without reading credentials from `.env`. They cover parsing, normalization,
+reference extraction, planning, HTTP retry/caching, LLM output validation, idempotent
+ingestion, explicit-link integrity, traversal, close/reopen persistence, an end-to-end
+pair of investigations with memory reuse, and the Streamlit UI driven headlessly (a typed question,
+the history across sessions, *Open* and *Ask again*). Opt-in checks against the real APIs:
 
-```python
-import relate
-
-with relate.connect("./bridgefinder.rl") as db:
-    db.execute("""
-        MERGE (w:Work {openalex_id: $id})
-        SET w.title = $title,
-            w.year = $year,
-            w.url = $url
-    """, {
-        "id": "W123456",
-        "title": "Example scientific publication",
-        "year": 2025,
-        "url": "https://openalex.org/works/W123456"
-    })
+```powershell
+python -m pytest -m live
 ```
 
-The persistent `bridgefinder.rl` file contains the graph and can be reopened by the application.
+## Scripts
 
-### Relate and LangGraph
-
-LangGraph manages the multi-agent workflow. Relate stores the research knowledge graph and can also support persistent investigation memory.
-
-Agents access Relate through Python functions or tools that execute Cypher queries.
-
-The responsibilities remain separate:
-
-- **LangGraph:** workflow orchestration, state and conditional execution.
-- **Relate:** graph persistence, relationships, queries and retrieval.
-- **LLM:** question interpretation, candidate analysis and synthesis.
-
-For the MVP, use the embedded Python integration rather than introducing unnecessary database services.
-
-**Official documentation:**
-
-- Relate: https://relatedb.ai/docs/
-- Python integration: https://relatedb.ai/docs/get-started/python/
-- Python client: https://relatedb.ai/docs/guides/embed/python/
-- LangGraph integration: https://relatedb.ai/docs/guides/integrations/langgraph/
-- GitHub: https://github.com/relatedb/relate
-
----
-
-## 5. Knowledge Graph Design
-
-The graph represents scientific knowledge and the investigations being performed.
-
-### Node Types
-
-| Node | Description |
+| Script | Purpose |
 |---|---|
-| `Work` | Scientific publication, including title, abstract, DOI, year, and OpenAlex ID. |
-| `Author` | Researcher associated with publications. |
-| `Institution` | University or research organization. |
-| `Topic` | Research concept assigned to a publication. |
-| `Subfield` | Mid-level research classification. |
-| `Field` | Broad scientific discipline. |
-| `Investigation` | User research question and its subtopics. |
-| `Insight` | Candidate or validated interdisciplinary connection. |
+| `scripts/seed_demo.py` | Run the two demo investigations into a store (`--offline` to replay) |
+| `scripts/verify_graph.py` | 19 integrity checks + sample multi-hop paths (read-only) |
+| `scripts/benchmark.py` | Baseline vs BridgeFinder, writes `docs/EVALUATION.md` |
+| `scripts/record_snapshot.py` | Record real responses for offline replay and verify the replay in a fresh process |
 
-### Relationships
+## Documentation
 
-```text
-(Author)-[:AUTHORED]->(Work)
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): pipeline, components, Relate connection management
+- [docs/GRAPH_SCHEMA.md](docs/GRAPH_SCHEMA.md): nodes, relationships, provenance, integrity rules, example Cypher
+- [docs/DEMO.md](docs/DEMO.md): demo script and fallback plan
+- [docs/EVALUATION.md](docs/EVALUATION.md): benchmark method and results
+- [docs/BRIDGEFINDER_CONCEPT.md](docs/BRIDGEFINDER_CONCEPT.md): the original concept note
 
-(Author)-[:AFFILIATED_WITH]->(Institution)
+## Project layout
 
-(Work)-[:CITES]->(Work)
-
-(Work)-[:HAS_TOPIC]->(Topic)
-
-(Topic)-[:IN_SUBFIELD]->(Subfield)
-
-(Subfield)-[:IN_FIELD]->(Field)
-
-(Investigation)-[:TARGETS]->(Topic)
-
-(Insight)-[:SUPPORTED_BY]->(Work)
-
-(Insight)-[:CONNECTS]->(Topic)
+```
+app.py                      Streamlit entry point
+src/bridgefinder/
+  config.py                 settings from environment (.env)
+  orchestrator.py           plan -> memory -> discover -> ingest -> analyze -> synthesize
+  connectors/               OpenAlex, GitHub, cached/retrying HTTP
+  extraction/               entity models, topic normalization, explicit references
+  graph/                    Relate connection owner, schema, ingestion, queries, traversal, integrity
+  reasoning/                bridge scoring, path explanation, evidence pack, discoveries
+  agents/                   investigator, analyst, synthesizer
+  llm/                      Anthropic / OpenAI providers, prompts, output schema
+  ui/                       dashboard, components, graph view
+  snapshot.py               recorded-response snapshots for offline replay
+scripts/                    seed, verify, benchmark, record
+tests/                      unit, integration, live (opt-in), fixtures
+demo_snapshot/              recorded responses for the demo questions
 ```
 
-### Graph Overview
+## Limitations
 
-```mermaid
-flowchart LR
-    A["Author"] -->|AUTHORED| W["Work"]
-    A -->|AFFILIATED_WITH| I["Institution"]
-    W1["Work A"] -->|CITES| W2["Work B"]
-    W -->|HAS_TOPIC| T["Topic"]
-    T -->|IN_SUBFIELD| SF["Subfield"]
-    SF -->|IN_FIELD| F["Field"]
-    Q["Investigation"] -->|TARGETS| T
-    S["Insight"] -->|SUPPORTED_BY| W
-    S -->|CONNECTS| T
-```
-
-### Example: Discovering a Knowledge Bridge
-
-```mermaid
-flowchart LR
-    T1["Data Center Waste Heat"]
-    W1["Research Paper A"]
-    W2["Research Paper B"]
-    T2["Heat Pump Technology"]
-    T3["District Heating"]
-
-    T1 --> W1
-    W1 -->|CITES| W2
-    W2 --> T2
-    T2 --> T3
-```
-
-This is an illustrative graph pattern. Actual paths must be discovered from retrieved publications and verified relationships.
-
----
-
-## 6. Data Sources
-
-### Primary Source — OpenAlex
-
-https://openalex.org/
-
-Documentation: https://docs.openalex.org/
-
-OpenAlex provides scholarly metadata, including:
-
-- Scientific works and publication metadata.
-- Authors and institutions.
-- Research topics and classifications.
-- Citation and reference relationships where available.
-- Abstracts where available.
-
-Useful endpoints:
-
-- `/works`
-- `/authors`
-- `/institutions`
-- `/topics`
-- `/subfields`
-- `/fields`
-
-Example request:
-
-```text
-https://api.openalex.org/works?search=machine%20learning&per-page=5
-```
-
-### Optional Sources
-
-| Source | Potential use |
-|---|---|
-| Wikidata | Enrich entities and connect research concepts to real-world knowledge. |
-| Crossref | DOI validation and publication metadata enrichment. |
-
-Wikidata: https://query.wikidata.org/
-
-Crossref: https://api.crossref.org/
-
-**MVP strategy:** Start with OpenAlex only. Wikidata and Crossref are future extensions, not requirements for the first demonstration.
-
----
-
-## 7. How BridgeFinder Discovers Connections
-
-BridgeFinder combines three complementary retrieval techniques.
-
-### 1. Semantic / Vector Retrieval
-
-Find publications whose titles and abstracts are conceptually related to the user's question.
-
-### 2. Full-Text Retrieval
-
-Find publications containing domain-specific terminology and exact scientific concepts.
-
-### 3. Graph Traversal
-
-Explore relationships between papers, topics, authors, and research areas using Cypher queries in Relate.
-
-The combination helps identify paths that a simple list of semantically similar documents may not expose.
-
-### Candidate Bridge Ranking
-
-Candidate connections can be ranked using:
-
-- Relevance to the original question.
-- Strength of the graph path.
-- Cross-disciplinary value.
-- Number and quality of supporting publications.
-- Unsupported assumptions.
-
-The final ranking should prioritize relevance and evidence over novelty alone.
-
-### Evidence Validation
-
-The Critic Agent distinguishes:
-
-- **Direct evidence:** sources explicitly discuss the relationship.
-- **Indirect evidence:** multiple sources create a traceable connection.
-- **Research hypothesis:** a promising connection that requires further investigation.
-
-Each insight should include supporting publications, graph relationships, limitations, and source URLs.
-
----
-
-## 8. Four-Hour Hackathon MVP
-
-The objective is to demonstrate one complete research journey rather than build a general-purpose scientific discovery engine.
-
-### Must-Have Features
-
-- Research question input.
-- Planner-generated research directions.
-- OpenAlex data retrieval.
-- Relate graph construction.
-- Publications and topic relationships.
-- Multi-hop Cypher graph traversal.
-- Candidate interdisciplinary connections.
-- Basic evidence validation.
-- Result presentation with graph visualization and source links.
-
-### Development Schedule
-
-| Time | Deliverable |
-|---|---|
-| 00:00–00:30 | Environment setup, Relate integration, and demo question |
-| 00:30–01:15 | OpenAlex retrieval and graph construction |
-| 01:15–02:00 | Cypher traversal and connection discovery |
-| 02:00–02:45 | LangGraph workflow and evidence validation |
-| 02:45–03:30 | Basic frontend and graph visualization |
-| 03:30–04:00 | End-to-end testing and final presentation |
-
-### Scope Restrictions
-
-To stay within four hours:
-
-- Do not ingest a massive scientific corpus.
-- Do not download and process full-text PDFs.
-- Do not integrate several external data providers.
-- Do not build unnecessary autonomous agents.
-- Do not implement complex authentication or user management.
-
-Prepare a small local dataset as a fallback if the live OpenAlex API is unavailable.
-
-Keep the Relate graph bounded and its working set manageable for the embedded database.
-
----
-
-## 9. Demo Strategy
-
-The most compelling demonstration compares a conventional RAG approach with BridgeFinder.
-
-| Traditional RAG | BridgeFinder |
-|---|---|
-| Retrieves semantically similar papers. | Retrieves papers and explores their relationships. |
-| Produces a list of documents. | Produces candidate interdisciplinary paths. |
-| Focuses on document relevance. | Focuses on connected knowledge and evidence. |
-| May overlook indirect connections. | Uses graph traversal to expose indirect relationships. |
-
-**The key demonstration:** Show how a research question about data centers leads to a traceable connection with urban heating research, including the publications and graph paths that support the proposed relationship.
-
----
-
-## 10. Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Main application and data processing |
-| LangGraph | Multi-agent orchestration |
-| Relate by Neo4j | Embedded graph database and Cypher queries |
-| OpenAlex | Scientific metadata retrieval |
-| Embedding model | Generate semantic representations of publications |
-| FastAPI | Optional backend API |
-| Streamlit or lightweight frontend | Demo interface |
-| Graph visualization library | Display connected nodes and relationships |
-| Docker | Optional environment packaging |
-
----
-
-## 11. Project Goal
-
-BridgeFinder transforms fragmented research into connected intelligence.
-
-By combining multi-agent reasoning, scientific metadata, and Relate by Neo4j, we aim to help researchers and innovators discover meaningful connections that traditional document retrieval systems may overlook.
+- Retrieval is a bounded sample: at most 12 works per OpenAlex query and 12 repositories per GitHub query.
+- Topics come from source labels plus literal matches against a curated vocabulary of about 50 topics, so synonyms outside the alias map are missed.
+- Explicit links exist only where an identifier is literally written; many real implementations never cite their paper.
+- With an LLM configured, live questions make two model calls (planning and synthesis), which adds several seconds.
+- Unauthenticated GitHub and OpenAlex budgets are small. Set `GITHUB_TOKEN` / `OPENALEX_API_KEY` for heavier use.

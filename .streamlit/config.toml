@@ -1,0 +1,15 @@
+[theme]
+base = "light"
+primaryColor = "#F97316"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F8FAFC"
+textColor = "#0F172A"
+font = "sans serif"
+
+[server]
+# Relate is embedded: a writable store has one owning process. Run one Streamlit server per store.
+runOnSave = false
+headless = true
+
+[browser]
+gatherUsageStats = false
