@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BridgeFinder — découvre les ponts entre les domaines</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" aria-label="BridgeFinder">
+    <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0d0d0d"/><path d="M7 27h26M10 27c0-9 5-13 10-13s10 4 10 13M20 14v13M14.5 17.5v9.5M25.5 17.5v9.5" fill="none" stroke="#a3d16f" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <span>Bridge<b>Finder</b></span>
+  </a>
+  <form id="ask" class="ask" autocomplete="off">
+    <input id="q" type="text" maxlength="300" placeholder="Pose une question de recherche… ex. How can waste heat from data centers be reused?" aria-label="Question de recherche">
+    <button id="go" class="btn" type="submit">Explorer</button>
+  </form>
+  <div class="player" id="player" title="Ton niveau d'explorateur">
+    <div class="lvl"><span id="lvlNum">1</span></div>
+    <div class="pinfo"><div id="lvlName">Curieux</div><div class="xpbar"><i id="xpFill"></i></div></div>
+    <span class="xptxt" id="xpTxt">0 XP</span>
+  </div>
+  <button class="icon" id="cfgBtn" aria-label="Réglages LLM" title="Clé LLM (optionnelle)">⚙</button>
+</header>
+
+<div class="cfg" id="cfg" hidden>
+  <b>Réponse rédigée par un LLM (optionnel)</b>
+  <p>Sans clé, l'app affiche des extraits des articles trouvés. Avec une clé, un LLM répond à ta question à partir de ces articles. La clé reste dans ce navigateur, le temps de la session, et n'est jamais enregistrée.</p>
+  <select id="prov"><option value="anthropic">Anthropic (Claude)</option><option value="openai">OpenAI</option></select>
+  <input id="key" type="password" placeholder="Clé API" autocomplete="off">
+  <button class="btn small" id="cfgClose" type="button">OK</button>
+</div>
+
+<main class="layout">
+  <aside class="left">
+    <section class="card">
+      <h2>Agents</h2>
+      <ol id="agents" class="agents" aria-live="polite"></ol>
+      <p id="err" class="err" hidden></p>
+    </section>
+    <section class="card" id="domCard" hidden>
+      <h2>Domaines</h2>
+      <div id="domains" class="chips"></div>
+    </section>
+    <section class="card grow">
+      <h2>Ponts <span id="bridgeCount" class="count">0</span></h2>
+      <div id="bridges" class="bridges"><p class="muted">Les ponts apparaissent ici, dès que l'analyste du graphe les trouve.</p></div>
+    </section>
+  </aside>
+
+  <section class="stage">
+    <canvas id="cv"></canvas>
+    <div class="empty" id="empty">
+      <h1>Découvre ce que les autres n'ont pas relié</h1>
+      <p>Pose une question. Des agents explorent la littérature scientifique, bâtissent un graphe <b>Relate</b> et font apparaître les chemins cachés vers d'autres domaines.</p>
+      <div class="examples" id="examples"></div>
+    </div>
+    <div class="toolbar">
+      <button class="pill on" id="mOver" type="button">Vue d'ensemble</button>
+      <button class="pill" id="mFocus" type="button" disabled>Pont sélectionné</button>
+      <button class="pill" id="mFit" type="button">Recentrer</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="insp" id="insp" hidden></div>
+  </section>
+
+  <aside class="right">
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="syn" role="tab">Réponse</button>
+      <button class="tab" data-tab="dos" role="tab">Dossier <span id="dosCount" class="count">0</span></button>
+      <button class="tab" data-tab="ach" role="tab">Succès</button>
+      <button class="tab" data-tab="his" role="tab">Mémoire</button>
+    </nav>
+    <div class="pane on" id="p-syn"><p class="muted">La réponse apparaît à la fin de l'enquête. Elle ne s'appuie que sur les ponts trouvés dans le graphe et sur les résumés de leurs articles : ce sont des pistes à vérifier, pas des conclusions.</p></div>
+    <div class="pane" id="p-dos"></div>
+    <div class="pane" id="p-ach"></div>
+    <div class="pane" id="p-his"></div>
+  </aside>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>
